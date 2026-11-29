@@ -14,8 +14,8 @@ export function ArtistPreview() {
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 sm:mb-16">
           <SectionHeader
             eyebrow="Creative Minds"
-            title="Meet Our Artists"
-            description="Get to know the passionate creators, painters, sculptors, and traditional masters driving Nepal's artistic evolution."
+            title="Artists Member"
+            description="Get to know the passionate creators and visual artists driving Nepal's artistic evolution."
             align="left"
             className="mb-0"
           />
@@ -25,7 +25,7 @@ export function ArtistPreview() {
               href="/artists"
               className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-primary-hover border-b-2 border-primary/40 pb-1 transition-colors"
             >
-              <span>View All Artists Directory</span>
+              <span>View All Artists Member</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>

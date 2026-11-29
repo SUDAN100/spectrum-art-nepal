@@ -89,6 +89,11 @@ export default function CommitteePage() {
                   <h3 className="text-2xl font-serif font-bold text-charcoal group-hover:text-primary transition-colors pt-2">
                     {member.name}
                   </h3>
+                  {member.subRole && (
+                    <p className="text-xs font-medium text-primary tracking-wide pt-0.5">
+                      {member.subRole}
+                    </p>
+                  )}
                 </div>
 
                 <p className="text-xs text-charcoal-muted font-sans leading-relaxed">

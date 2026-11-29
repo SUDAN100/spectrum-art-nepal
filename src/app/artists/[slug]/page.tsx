@@ -72,7 +72,7 @@ export default async function ArtistDetailPage({ params }: ArtistPageProps) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Breadcrumbs
             items={[
-              { label: "Artists Directory", href: "/artists" },
+              { label: "Artists Member", href: "/artists" },
               { label: artist.name },
             ]}
           />

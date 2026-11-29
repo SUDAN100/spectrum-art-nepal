@@ -109,7 +109,7 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/artists" className="text-[#BFB7AC] hover:text-white transition-colors">
-                  Meet Our Artists
+                  Artists Member
                 </Link>
               </li>
               <li>

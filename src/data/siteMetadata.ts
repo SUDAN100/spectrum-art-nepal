@@ -40,7 +40,7 @@ export const navItems: NavItem[] = [
   { name: "Committee", href: "/committee" },
   { name: "Activities", href: "/activities" },
   { name: "Gallery", href: "/gallery" },
-  { name: "Artists", href: "/artists" },
+  { name: "Artists Member", href: "/artists" },
   { name: "News & Events", href: "/news" },
   { name: "Contact", href: "/contact" },
   { name: "Join Our Community", href: "/contact?intent=join", isSpecial: true },

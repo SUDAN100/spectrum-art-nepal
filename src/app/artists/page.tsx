@@ -15,13 +15,7 @@ export default function ArtistsPage() {
   const disciplines = useMemo(() => {
     const set = new Set<string>();
     artistsData.forEach((a) => {
-      // Extract main category keyword
-      if (a.discipline.includes("Painting") || a.discipline.includes("Canvas")) set.add("Painting");
-      if (a.discipline.includes("Sculpture") || a.discipline.includes("Metalcraft")) set.add("Sculpture");
-      if (a.discipline.includes("Paubha")) set.add("Traditional Paubha");
-      if (a.discipline.includes("Watercolor")) set.add("Watercolor");
-      if (a.discipline.includes("Printmaking")) set.add("Printmaking");
-      if (a.discipline.includes("Ceramics")) set.add("Ceramics");
+      if (a.discipline) set.add(a.discipline);
     });
     return ["All", ...Array.from(set)];
   }, []);
@@ -38,7 +32,7 @@ export default function ArtistsPage() {
       {/* Header Banner */}
       <section className="bg-secondary/60 border-b border-charcoal-border/20 py-12 lg:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Breadcrumbs items={[{ label: "Artists Directory" }]} />
+          <Breadcrumbs items={[{ label: "Artists Member" }]} />
 
           <div className="mt-4 max-w-3xl">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-accent/80 text-xs text-primary font-medium mb-4">
@@ -46,10 +40,10 @@ export default function ArtistsPage() {
               <span>Spectrum Artist Community &amp; Creators</span>
             </div>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold text-charcoal tracking-tight leading-tight">
-              Artists Directory
+              Artists Member
             </h1>
             <p className="text-lg text-charcoal-muted font-sans mt-4 leading-relaxed">
-              Discover the diverse visual artists, Paubha masters, contemporary painters, sculptors, and printmakers forming the creative heart of Spectrum Art Association.
+              Discover the dedicated visual artists and creators forming the artistic heart of Spectrum Art Association.
             </p>
           </div>
         </div>
@@ -59,31 +53,40 @@ export default function ArtistsPage() {
       <section className="py-12 sm:py-16 lg:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
-          {/* Discipline Filters */}
-          <div className="flex items-center gap-2 mb-10 overflow-x-auto pb-3 scrollbar-none">
-            <div className="flex items-center gap-1.5 shrink-0 pr-3 border-r border-charcoal-border/30 text-xs uppercase tracking-widest text-charcoal-subtle font-semibold">
-              <Filter className="w-3.5 h-3.5 text-primary" />
-              <span>Discipline:</span>
-            </div>
+          {/* Discipline Filters (if multiple disciplines) */}
+          {disciplines.length > 2 ? (
+            <div className="flex items-center gap-2 mb-10 overflow-x-auto pb-3 scrollbar-none">
+              <div className="flex items-center gap-1.5 shrink-0 pr-3 border-r border-charcoal-border/30 text-xs uppercase tracking-widest text-charcoal-subtle font-semibold">
+                <Filter className="w-3.5 h-3.5 text-primary" />
+                <span>Discipline:</span>
+              </div>
 
-            {disciplines.map((disc) => {
-              const isSelected = selectedDiscipline === disc;
-              return (
-                <button
-                  key={disc}
-                  type="button"
-                  onClick={() => setSelectedDiscipline(disc)}
-                  className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium tracking-wide whitespace-nowrap transition-all duration-200 ${
-                    isSelected
-                      ? "bg-primary text-white shadow-sm"
-                      : "bg-secondary text-charcoal hover:bg-accent/40"
-                  }`}
-                >
-                  {disc}
-                </button>
-              );
-            })}
-          </div>
+              {disciplines.map((disc) => {
+                const isSelected = selectedDiscipline === disc;
+                return (
+                  <button
+                    key={disc}
+                    type="button"
+                    onClick={() => setSelectedDiscipline(disc)}
+                    className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium tracking-wide whitespace-nowrap transition-all duration-200 ${
+                      isSelected
+                        ? "bg-primary text-white shadow-sm"
+                        : "bg-secondary text-charcoal hover:bg-accent/40"
+                    }`}
+                  >
+                    {disc}
+                  </button>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="flex items-center gap-2 mb-10">
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold tracking-wide bg-primary/10 text-primary border border-primary/20">
+                <Palette className="w-4 h-4 text-primary" />
+                <span>Discipline: Visual Art</span>
+              </span>
+            </div>
+          )}
 
           {/* Cards Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-8">
