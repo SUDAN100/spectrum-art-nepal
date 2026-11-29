@@ -128,6 +128,62 @@ export const artistsData: Artist[] = [
       facebook: "https://facebook.com",
     },
   },
+  {
+    id: "artist-10",
+    slug: "ananta-mani-acharya",
+    name: "Ananta Mani Acharya",
+    discipline: "Visual Art",
+    location: "Kathmandu, Nepal",
+    bio: "Visual artist and dedicated member of Spectrum Art Association, contributing to contemporary visual culture, creative workshops, and collaborative exhibitions.",
+    image: "/images/artists/ananta-mani-acharya.jpg",
+    featured: true,
+    selectedArtworks: ["Expressions of Form", "Horizons in Solitude"],
+    socials: {
+      facebook: "https://facebook.com",
+    },
+  },
+  {
+    id: "artist-11",
+    slug: "durga-bdr-bhandari",
+    name: "Durga Bdr. Bhandari",
+    discipline: "Visual Art",
+    location: "Kathmandu, Nepal",
+    bio: "Accomplished visual artist exploring cultural heritage motifs, vibrant palettes, and thematic expressions that celebrate Nepali traditions and creative identity.",
+    image: "/images/artists/durga-bdr-bhandari.jpg",
+    featured: true,
+    selectedArtworks: ["Heritage Reverberations", "Rhythms of Devotion"],
+    socials: {
+      facebook: "https://facebook.com",
+    },
+  },
+  {
+    id: "artist-12",
+    slug: "mahesh-acharya",
+    name: "Mahesh Acharya",
+    discipline: "Visual Art",
+    location: "Kathmandu, Nepal",
+    bio: "Dynamic visual artist actively engaged in contemporary visual arts, plein-air camps, and interdisciplinary creative explorations with Spectrum Art Association.",
+    image: "/images/artists/mahesh-acharya.jpg",
+    featured: true,
+    selectedArtworks: ["Urban Contours", "Reflections of Time"],
+    socials: {
+      facebook: "https://facebook.com",
+    },
+  },
+  {
+    id: "artist-13",
+    slug: "saroj-lamichhane",
+    name: "Saroj Lamichhane",
+    discipline: "Visual Art",
+    location: "Kathmandu, Nepal",
+    bio: "Visual artist dedicated to creative storytelling and nuanced compositions, participating in regional art initiatives and group exhibitions under Spectrum.",
+    image: "/images/artists/saroj-lamichhane.jpg",
+    featured: true,
+    selectedArtworks: ["Harmonies in Monochrome", "Silent Cadence"],
+    socials: {
+      facebook: "https://facebook.com",
+    },
+  },
 ];
 
 export const getFeaturedArtists = () => artistsData.filter((a) => a.featured);
