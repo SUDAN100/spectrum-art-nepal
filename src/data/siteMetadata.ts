@@ -36,12 +36,10 @@ export const siteMetadata = {
 
 export const navItems: NavItem[] = [
   { name: "Home", href: "/" },
-  { name: "About Us", href: "/about" },
+  { name: "About", href: "/about" },
   { name: "Committee", href: "/committee" },
-  { name: "Activities", href: "/activities" },
   { name: "Gallery", href: "/gallery" },
-  { name: "Artists Member", href: "/artists" },
-  { name: "News & Events", href: "/news" },
+  { name: "Member", href: "/artists" },
+  { name: "Events", href: "/news" },
   { name: "Contact", href: "/contact" },
-  { name: "Join Our Community", href: "/contact?intent=join", isSpecial: true },
 ];

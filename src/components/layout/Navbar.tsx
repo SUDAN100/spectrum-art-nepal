@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, ArrowUpRight, Sparkles } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { Logo } from "./Logo";
 import { navItems } from "@/data/siteMetadata";
 
@@ -41,8 +41,12 @@ export function Navbar() {
     };
   }, [isOpen]);
 
-  const regularNavItems = navItems.filter((item) => !item.isSpecial);
-  const ctaItem = navItems.find((item) => item.isSpecial);
+  const checkIsActive = (href: string) => {
+    if (href === "/") {
+      return pathname === "/";
+    }
+    return pathname === href || pathname.startsWith(`${href}/`);
+  };
 
   return (
     <header
@@ -55,54 +59,39 @@ export function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
           {/* Logo */}
-          <Logo size="md" />
+          <div className="flex items-center">
+            <Logo size="md" />
+          </div>
 
-          {/* Desktop Navigation Links */}
-          <nav className="hidden xl:flex items-center space-x-7" aria-label="Main Navigation">
-            {regularNavItems.map((item) => {
-              const isActive = pathname === item.href;
+          {/* Desktop Navigation Links (7 items centered vertically in one horizontal row) */}
+          <nav className="hidden lg:flex items-center space-x-7 xl:space-x-8" aria-label="Main Navigation">
+            {navItems.map((item) => {
+              const isActive = checkIsActive(item.href);
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`relative text-[14px] font-medium tracking-wide transition-colors py-1 ${
+                  className={`group relative text-[15px] tracking-wide transition-colors duration-200 py-1 ${
                     isActive
                       ? "text-primary font-semibold"
-                      : "text-charcoal hover:text-primary"
+                      : "text-charcoal font-medium hover:text-primary"
                   }`}
                 >
-                  {item.name}
-                  {isActive && (
-                    <span className="absolute bottom-0 left-0 w-full h-[2px] bg-primary rounded-full animate-fadeIn" />
-                  )}
+                  <span className="relative">
+                    {item.name}
+                    {isActive ? (
+                      <span className="absolute -bottom-1.5 left-0 w-full h-[2px] bg-primary rounded-full animate-fadeIn" />
+                    ) : (
+                      <span className="absolute -bottom-1.5 left-0 w-0 h-[2px] bg-primary/40 rounded-full transition-all duration-300 group-hover:w-full" />
+                    )}
+                  </span>
                 </Link>
               );
             })}
           </nav>
 
-          {/* Right Action CTA Button (Desktop) */}
-          <div className="hidden xl:flex items-center space-x-4">
-            {ctaItem && (
-              <Link
-                href={ctaItem.href}
-                className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary text-white text-sm font-medium tracking-wide shadow-sm hover:bg-primary-hover transition-all duration-300 hover:shadow-art"
-              >
-                <span>{ctaItem.name}</span>
-                <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </Link>
-            )}
-          </div>
-
-          {/* Mobile Menu Button */}
-          <div className="flex xl:hidden items-center space-x-3">
-            {ctaItem && (
-              <Link
-                href={ctaItem.href}
-                className="hidden sm:inline-flex items-center text-xs px-3.5 py-1.5 rounded-full bg-primary text-white font-medium hover:bg-primary-hover transition-colors"
-              >
-                Join
-              </Link>
-            )}
+          {/* Mobile Hamburger Menu Button */}
+          <div className="flex lg:hidden items-center">
             <button
               type="button"
               onClick={() => setIsOpen(!isOpen)}
@@ -118,50 +107,37 @@ export function Navbar() {
 
       {/* Mobile Drawer Navigation */}
       {isOpen && (
-        <div className="fixed inset-0 top-[73px] z-40 bg-white/98 backdrop-blur-xl border-t border-charcoal-border/30 xl:hidden flex flex-col justify-between p-6 overflow-y-auto animate-fadeIn">
+        <div className="fixed inset-0 top-[73px] z-40 bg-white/98 backdrop-blur-xl border-t border-charcoal-border/30 lg:hidden flex flex-col justify-between p-6 overflow-y-auto animate-fadeIn">
           <div className="space-y-4 pt-2">
             <p className="text-xs uppercase tracking-widest text-primary/70 font-semibold mb-2">
               Navigation
             </p>
             <nav className="flex flex-col space-y-2">
-              {regularNavItems.map((item) => {
-                const isActive = pathname === item.href;
+              {navItems.map((item) => {
+                const isActive = checkIsActive(item.href);
                 return (
                   <Link
                     key={item.href}
                     href={item.href}
                     onClick={() => setIsOpen(false)}
-                    className={`flex items-center justify-between text-lg font-serif tracking-wide py-2.5 px-3 rounded-lg transition-colors ${
+                    className={`flex items-center justify-between text-lg font-serif tracking-wide py-3 px-3.5 rounded-lg transition-colors ${
                       isActive
                         ? "bg-secondary text-primary font-bold"
                         : "text-charcoal hover:bg-secondary/60 hover:text-primary"
                     }`}
                   >
                     <span>{item.name}</span>
-                    {isActive && <span className="w-1.5 h-1.5 rounded-full bg-primary" />}
+                    {isActive && <span className="w-2 h-2 rounded-full bg-primary" />}
                   </Link>
                 );
               })}
             </nav>
           </div>
 
-          <div className="pt-6 border-t border-charcoal-border/20 space-y-4">
-            {ctaItem && (
-              <Link
-                href={ctaItem.href}
-                onClick={() => setIsOpen(false)}
-                className="w-full flex items-center justify-center gap-2 py-3.5 px-5 rounded-full bg-primary text-white font-medium text-base shadow-art hover:bg-primary-hover transition-all"
-              >
-                <Sparkles className="w-4 h-4 text-accent" />
-                <span>{ctaItem.name}</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </Link>
-            )}
-            <div className="text-center">
-              <p className="text-xs text-charcoal-muted">
-                Estd. 2060 B.S. • Registered with DAO Kathmandu
-              </p>
-            </div>
+          <div className="pt-6 border-t border-charcoal-border/20 text-center">
+            <p className="text-xs text-charcoal-muted">
+              Spectrum Art Association • Estd. 2060 B.S.
+            </p>
           </div>
         </div>
       )}
