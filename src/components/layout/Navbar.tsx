@@ -41,6 +41,21 @@ export function Navbar() {
     };
   }, [isOpen]);
 
+  // Handle Escape key to close mobile menu
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setIsOpen(false);
+      }
+    };
+    if (isOpen) {
+      window.addEventListener("keydown", handleKeyDown);
+    }
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isOpen]);
+
   const checkIsActive = (href: string) => {
     if (href === "/") {
       return pathname === "/";
@@ -50,7 +65,7 @@ export function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 w-full transition-all duration-300 ${
+      className={`sticky top-0 z-40 w-full transition-all duration-300 ${
         isScrolled
           ? "bg-white/95 backdrop-blur-md shadow-sm border-b border-charcoal-border/30 py-3"
           : "bg-white/90 backdrop-blur-sm border-b border-charcoal-border/20 py-4 lg:py-5"
@@ -63,8 +78,8 @@ export function Navbar() {
             <Logo size="md" />
           </div>
 
-          {/* Desktop Navigation Links (7 items centered vertically in one horizontal row) */}
-          <nav className="hidden lg:flex items-center space-x-7 xl:space-x-8" aria-label="Main Navigation">
+          {/* Desktop Navigation Links (unchanged, 7 items centered vertically in one horizontal row) */}
+          <nav className="hidden lg:flex items-center space-x-7 xl:space-x-8" aria-label="Desktop Navigation">
             {navItems.map((item) => {
               const isActive = checkIsActive(item.href);
               return (
@@ -90,57 +105,100 @@ export function Navbar() {
             })}
           </nav>
 
-          {/* Mobile Hamburger Menu Button */}
+          {/* Mobile & Tablet Hamburger Button */}
           <div className="flex lg:hidden items-center">
             <button
               type="button"
-              onClick={() => setIsOpen(!isOpen)}
-              className="p-2 rounded-lg text-charcoal hover:text-primary hover:bg-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-primary/40"
+              onClick={() => setIsOpen(true)}
+              className="p-2.5 rounded-lg text-charcoal hover:text-primary hover:bg-[#F4F2F0] transition-colors focus:outline-none focus:ring-2 focus:ring-primary/40"
               aria-expanded={isOpen}
-              aria-label="Toggle Navigation Menu"
+              aria-controls="mobile-navigation"
+              aria-label="Open Navigation Menu"
             >
-              {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              <Menu className="w-6 h-6" />
             </button>
           </div>
         </div>
       </div>
 
-      {/* Mobile Drawer Navigation */}
-      {isOpen && (
-        <div className="fixed inset-0 top-[73px] z-40 bg-white/98 backdrop-blur-xl border-t border-charcoal-border/30 lg:hidden flex flex-col justify-between p-6 overflow-y-auto animate-fadeIn">
-          <div className="space-y-4 pt-2">
-            <p className="text-xs uppercase tracking-widest text-primary/70 font-semibold mb-2">
-              Navigation
-            </p>
-            <nav className="flex flex-col space-y-2">
-              {navItems.map((item) => {
-                const isActive = checkIsActive(item.href);
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={() => setIsOpen(false)}
-                    className={`flex items-center justify-between text-lg font-serif tracking-wide py-3 px-3.5 rounded-lg transition-colors ${
-                      isActive
-                        ? "bg-secondary text-primary font-bold"
-                        : "text-charcoal hover:bg-secondary/60 hover:text-primary"
-                    }`}
-                  >
-                    <span>{item.name}</span>
-                    {isActive && <span className="w-2 h-2 rounded-full bg-primary" />}
-                  </Link>
-                );
-              })}
-            </nav>
-          </div>
+      {/* Mobile & Tablet Slide-in Navigation Panel */}
+      {/* 1. Backdrop Overlay */}
+      <div
+        className={`fixed inset-0 z-50 bg-charcoal/40 backdrop-blur-sm lg:hidden transition-opacity duration-300 ${
+          isOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+        }`}
+        onClick={() => setIsOpen(false)}
+        aria-hidden="true"
+      />
 
-          <div className="pt-6 border-t border-charcoal-border/20 text-center">
-            <p className="text-xs text-charcoal-muted">
-              Spectrum Art Association • Estd. 2060 B.S.
-            </p>
+      {/* 2. Slide-in Drawer Panel */}
+      <div
+        id="mobile-navigation"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Mobile Navigation"
+        className={`fixed top-0 right-0 z-50 h-full w-full sm:w-[360px] md:w-[400px] bg-white shadow-2xl flex flex-col justify-between overflow-y-auto lg:hidden transition-transform duration-300 ease-in-out ${
+          isOpen ? "translate-x-0" : "translate-x-full"
+        }`}
+      >
+        {/* Panel Header */}
+        <div className="flex items-center justify-between px-6 py-5 border-b border-[#F0EBE5]">
+          <div onClick={() => setIsOpen(false)}>
+            <Logo size="sm" />
+          </div>
+          <button
+            type="button"
+            onClick={() => setIsOpen(false)}
+            className="w-9 h-9 rounded-full border border-primary text-primary hover:bg-primary/10 flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-primary/40"
+            aria-label="Close navigation menu"
+          >
+            <X className="w-5 h-5 stroke-[2.2]" />
+          </button>
+        </div>
+
+        {/* Panel Navigation Items */}
+        <div className="px-5 py-6 flex-1 flex flex-col">
+          <nav className="flex flex-col space-y-1.5" aria-label="Mobile Navigation Links">
+            {navItems.map((item) => {
+              const isActive = checkIsActive(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setIsOpen(false)}
+                  className={`flex items-center justify-between px-4 py-3 sm:py-3.5 rounded-xl text-base sm:text-[17px] font-sans tracking-wide transition-all duration-200 ${
+                    isActive
+                      ? "bg-[#F4F2F0] text-primary font-semibold shadow-xs"
+                      : "text-charcoal font-medium hover:text-primary hover:bg-[#F4F2F0]/60 active:bg-[#F4F2F0]"
+                  }`}
+                >
+                  <span>{item.name}</span>
+                  {isActive && (
+                    <span className="w-2 h-2 rounded-full bg-primary shrink-0" />
+                  )}
+                </Link>
+              );
+            })}
+          </nav>
+
+          {/* Thin Divider below navigation links */}
+          <div className="my-6 border-t border-[#F0EBE5]" />
+
+          {/* Association Branding Info */}
+          <div className="px-4 text-xs text-charcoal-muted leading-relaxed space-y-1">
+            <p className="font-semibold text-charcoal font-serif">Spectrum Art Association</p>
+            <p>Estd. 2060 B.S. • Kathmandu, Nepal</p>
+            <p className="text-[11px] text-charcoal-subtle">Registered with DAO Kathmandu</p>
           </div>
         </div>
-      )}
+
+        {/* Panel Footer */}
+        <div className="px-6 py-4 bg-[#FAF8F5] border-t border-[#F0EBE5] text-center">
+          <p className="text-[11px] text-charcoal-muted uppercase tracking-widest font-medium">
+            Celebrating Art, Culture &amp; Expression
+          </p>
+        </div>
+      </div>
     </header>
   );
 }
