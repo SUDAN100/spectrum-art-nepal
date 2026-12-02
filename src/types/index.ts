@@ -14,6 +14,7 @@ export interface CommitteeMember {
   position: string;
   category: "executive" | "advisor";
   subRole?: string;
+  location?: string;
   image?: string;
   bio?: string;
   order: number;

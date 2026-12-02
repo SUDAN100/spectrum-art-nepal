@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Compass, Palette, Award } from "lucide-react";
+import { ArrowRight, Palette, Award } from "lucide-react";
 import { organizationInfo } from "@/data/organization";
 
 export function HeroSection() {
@@ -58,14 +58,6 @@ export function HeroSection() {
               >
                 <span>Explore Our Journey</span>
                 <ArrowRight className="w-4 h-4" />
-              </Link>
-
-              <Link
-                href="/activities"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-white text-charcoal border border-charcoal-border hover:border-primary hover:text-primary text-base font-medium tracking-wide transition-all duration-300 shadow-sm"
-              >
-                <span>Discover Our Activities</span>
-                <Compass className="w-4 h-4 text-primary" />
               </Link>
             </div>
 

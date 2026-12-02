@@ -1,12 +1,11 @@
 import React from "react";
 import type { Metadata } from "next";
-import Image from "next/image";
+import { ShieldCheck } from "lucide-react";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { InitialsAvatar } from "@/components/ui/InitialsAvatar";
+import { CommitteeProfileCard } from "@/components/committee/CommitteeProfileCard";
 import { executiveCommittee, advisors } from "@/data/committee";
 import { organizationInfo } from "@/data/organization";
-import { ShieldCheck, Award, Scale } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Executive Committee & Leadership | Spectrum Art Association",
@@ -23,7 +22,9 @@ export default function CommitteePage() {
       {/* Header Banner */}
       <section className="bg-secondary/60 border-b border-charcoal-border/20 py-12 lg:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Breadcrumbs items={[{ label: "About Us", href: "/about" }, { label: "Executive Committee" }]} />
+          <Breadcrumbs
+            items={[{ label: "About Us", href: "/about" }, { label: "Executive Committee" }]}
+          />
 
           <div className="mt-4 max-w-3xl">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-accent/80 text-xs text-primary font-medium mb-4">
@@ -46,64 +47,12 @@ export default function CommitteePage() {
           <SectionHeader
             eyebrow="Organizational Governance"
             title="Executive Committee"
-            description="The dedicated office bearers and committee members leading our artistic missions, exhibitions, and district outreach."
+            description="The dedicated office bearers and board members leading our artistic missions, exhibitions, and district outreach."
           />
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-8">
             {executiveCommittee.map((member) => (
-              <div
-                key={member.id}
-                className="group relative bg-[#FDFCFB] rounded-2xl p-8 border border-charcoal-border/30 shadow-card hover:shadow-art transition-all duration-300 hover:-translate-y-1 flex flex-col items-center text-center space-y-4"
-              >
-                {/* Official Photograph or Tasteful Initials-Based Profile Placeholder */}
-                <div className="relative">
-                  {member.image ? (
-                    <div className="relative w-32 h-32 rounded-full overflow-hidden border-2 border-accent/80 shadow-md group-hover:scale-105 transition-transform duration-300 bg-secondary">
-                      <Image
-                        src={member.image}
-                        alt={member.name}
-                        fill
-                        className="object-cover"
-                        sizes="128px"
-                      />
-                    </div>
-                  ) : (
-                    <InitialsAvatar
-                      name={member.name}
-                      size="xl"
-                      className="group-hover:scale-105 transition-transform duration-300"
-                    />
-                  )}
-                  {member.position === "President" && (
-                    <span className="absolute -bottom-1 -right-1 bg-primary text-white p-1.5 rounded-full shadow-md z-10">
-                      <Award className="w-4 h-4 text-accent" />
-                    </span>
-                  )}
-                </div>
-
-                {/* Member Position & Name */}
-                <div className="space-y-1">
-                  <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-secondary text-primary border border-accent/60">
-                    {member.position}
-                  </span>
-                  <h3 className="text-2xl font-serif font-bold text-charcoal group-hover:text-primary transition-colors pt-2">
-                    {member.name}
-                  </h3>
-                  {member.subRole && (
-                    <p className="text-xs font-medium text-primary tracking-wide pt-0.5">
-                      {member.subRole}
-                    </p>
-                  )}
-                </div>
-
-                <p className="text-xs text-charcoal-muted font-sans leading-relaxed">
-                  Spectrum Art Association • Kathmandu, Nepal
-                </p>
-
-                <div className="pt-2 border-t border-charcoal-border/20 w-full text-[11px] uppercase tracking-widest text-charcoal-subtle font-medium">
-                  Executive Body
-                </div>
-              </div>
+              <CommitteeProfileCard key={member.id} member={member} />
             ))}
           </div>
         </div>
@@ -118,47 +67,15 @@ export default function CommitteePage() {
             description="Providing foundational artistic wisdom, cultural perspective, and legal governance to the association."
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+          <div
+            className={
+              advisors.length <= 2
+                ? "grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 max-w-[610px] mx-auto"
+                : "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-8"
+            }
+          >
             {advisors.map((advisor) => (
-              <div
-                key={advisor.id}
-                className="bg-white rounded-2xl p-8 border border-charcoal-border/30 shadow-card flex flex-col sm:flex-row items-center sm:items-start gap-6 text-center sm:text-left hover:shadow-art transition-shadow"
-              >
-                <div className="shrink-0">
-                  {advisor.image ? (
-                    <div className="relative w-28 h-28 rounded-full overflow-hidden border-2 border-accent/80 shadow-md bg-secondary group-hover:scale-105 transition-transform duration-300">
-                      <Image
-                        src={advisor.image}
-                        alt={advisor.name}
-                        fill
-                        className="object-cover"
-                        sizes="112px"
-                      />
-                    </div>
-                  ) : (
-                    <InitialsAvatar name={advisor.name} size="lg" />
-                  )}
-                </div>
-
-                <div className="space-y-2">
-                  <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-primary/10 text-primary">
-                    {advisor.position === "Legal Advisor" ? (
-                      <Scale className="w-3.5 h-3.5" />
-                    ) : (
-                      <Award className="w-3.5 h-3.5" />
-                    )}
-                    <span>{advisor.position}</span>
-                  </div>
-
-                  <h3 className="text-2xl font-serif font-bold text-charcoal">
-                    {advisor.name}
-                  </h3>
-
-                  <p className="text-xs text-charcoal-muted leading-relaxed font-sans">
-                    Offering counsel and visionary direction for Spectrum Art Association&apos;s institutional and legal integrity.
-                  </p>
-                </div>
-              </div>
+              <CommitteeProfileCard key={advisor.id} member={advisor} />
             ))}
           </div>
         </div>
