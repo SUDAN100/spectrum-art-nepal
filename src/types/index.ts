@@ -46,8 +46,11 @@ export interface Artwork {
   year: string;
   dimensions?: string;
   image: string;
+  alt?: string;
   description: string;
   featured?: boolean;
+  published?: boolean;
+  order?: number;
 }
 
 export type ActivityType =

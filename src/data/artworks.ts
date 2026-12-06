@@ -196,7 +196,10 @@ export const artworksData: Artwork[] = [
   },
 ];
 
-export const getFeaturedArtworks = () => artworksData.filter((a) => a.featured);
+export const getFeaturedArtworks = () =>
+  artworksData
+    .filter((a) => a.featured && a.published !== false)
+    .sort((a, b) => (a.order ?? Number.MAX_SAFE_INTEGER) - (b.order ?? Number.MAX_SAFE_INTEGER));
 export const getArtworksByCategory = (category: string) => {
   if (category === "All") return artworksData;
   return artworksData.filter((a) => a.category === category);

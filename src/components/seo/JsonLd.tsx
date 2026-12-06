@@ -36,7 +36,7 @@ export function OrganizationJsonLd() {
       "Himalayan Sculpture",
       "Art Exhibitions",
       "Art Workshops",
-      "Cultural Tourism"
+      "Cultural Tourism",
     ],
     sameAs: [
       organizationInfo.contact.socialLinks.facebook,
@@ -105,9 +105,9 @@ export function ArticleJsonLd({
     "@context": "https://schema.org",
     "@type": "Article",
     headline: title,
-    description: description,
-    image: image,
-    datePublished: datePublished,
+    description,
+    image,
+    datePublished,
     author: {
       "@type": "Person",
       name: authorName,
@@ -145,14 +145,54 @@ export function PersonJsonLd({
   const schema = {
     "@context": "https://schema.org",
     "@type": "Person",
-    name: name,
-    jobTitle: jobTitle,
-    description: description,
-    ...(image ? { image: image } : {}),
-    url: url,
+    name,
+    jobTitle,
+    description,
+    ...(image ? { image } : {}),
+    url,
     worksFor: {
       "@type": "Organization",
       name: organizationInfo.name,
+    },
+  };
+
+  return <JsonLd data={schema} />;
+}
+
+export function EventJsonLd({
+  name,
+  description,
+  location,
+  image,
+  url,
+  eventStatus,
+}: {
+  name: string;
+  description: string;
+  location: string;
+  image?: string;
+  url: string;
+  eventStatus?: "upcoming" | "past";
+}) {
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    name,
+    description,
+    ...(image ? { image } : {}),
+    url,
+    eventStatus:
+      eventStatus === "upcoming"
+        ? "https://schema.org/EventScheduled"
+        : "https://schema.org/EventCompleted",
+    location: {
+      "@type": "Place",
+      name: location,
+    },
+    organizer: {
+      "@type": "Organization",
+      name: organizationInfo.name,
+      url: siteMetadata.siteUrl,
     },
   };
 

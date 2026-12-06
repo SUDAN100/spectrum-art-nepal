@@ -64,9 +64,9 @@ export function Footer() {
 
           {/* Col 2: Navigation Links (2 cols on lg) */}
           <div className="lg:col-span-2 space-y-4">
-            <p className="text-xs font-semibold tracking-widest uppercase text-accent font-sans">
+            <h3 className="text-xs font-semibold tracking-widest uppercase text-accent font-heading">
               Organization
-            </p>
+            </h3>
             <ul className="space-y-2.5 text-sm font-sans">
               <li>
                 <Link href="/about" className="text-[#BFB7AC] hover:text-white transition-colors">
@@ -98,9 +98,9 @@ export function Footer() {
 
           {/* Col 3: Artistic Directory (2 cols on lg) */}
           <div className="lg:col-span-2 space-y-4">
-            <p className="text-xs font-semibold tracking-widest uppercase text-accent font-sans">
+            <h3 className="text-xs font-semibold tracking-widest uppercase text-accent font-heading">
               Art &amp; Community
-            </p>
+            </h3>
             <ul className="space-y-2.5 text-sm font-sans">
               <li>
                 <Link href="/gallery" className="text-[#BFB7AC] hover:text-white transition-colors">
@@ -128,9 +128,9 @@ export function Footer() {
 
           {/* Col 4: Contact Information Placeholders (3 cols on lg) */}
           <div className="lg:col-span-3 space-y-4">
-            <p className="text-xs font-semibold tracking-widest uppercase text-accent font-sans">
+            <h3 className="text-xs font-semibold tracking-widest uppercase text-accent font-heading">
               Official Contact
-            </p>
+            </h3>
             <ul className="space-y-3 text-xs leading-relaxed font-sans text-[#BFB7AC]">
               <li className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-primary shrink-0 mt-0.5" />

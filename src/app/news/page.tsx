@@ -3,12 +3,20 @@
 import React, { useState, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Calendar, Clock, ArrowRight, Newspaper, Filter } from "lucide-react";
-import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
+import { ArrowRight, Calendar, Filter, MapPin } from "lucide-react";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { SectionHeader } from "@/components/ui/SectionHeader";
+import { EventCard } from "@/components/cards/EventCard";
+import { EventJsonLd } from "@/components/seo/JsonLd";
+import {
+  activitiesData,
+  getUpcomingActivities,
+  getPastActivities,
+} from "@/data/activities";
 import { newsArticles } from "@/data/news";
+import { siteMetadata } from "@/data/siteMetadata";
 
-const CATEGORIES = [
+const STORY_CATEGORIES = [
   "All",
   "Association Update",
   "Exhibition Announcement",
@@ -16,10 +24,25 @@ const CATEGORIES = [
   "Art & Culture",
 ];
 
-export default function NewsPage() {
+export default function EventsPage() {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
 
-  const featuredArticle = newsArticles[0];
+  const upcomingEvents = getUpcomingActivities();
+  const pastEvents = getPastActivities();
+  const featuredEvent = upcomingEvents[0] ?? activitiesData[0];
+
+  const eventGalleryPhotos = useMemo(
+    () =>
+      activitiesData.flatMap((act) =>
+        (act.additionalPhotos || []).map((src, idx) => ({
+          src,
+          title: act.title,
+          location: act.location,
+          key: `${act.id}-photo-${idx}`,
+        }))
+      ),
+    []
+  );
 
   const filteredArticles = useMemo(() => {
     if (selectedCategory === "All") return newsArticles;
@@ -28,108 +51,203 @@ export default function NewsPage() {
 
   return (
     <div className="bg-white min-h-screen">
-      {/* Header Banner */}
-      <section className="bg-secondary/60 border-b border-charcoal-border/20 py-12 lg:py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Breadcrumbs items={[{ label: "News & Events" }]} />
+      {upcomingEvents.map((ev) => (
+        <EventJsonLd
+          key={ev.id}
+          name={ev.title}
+          description={ev.description}
+          location={ev.location}
+          image={ev.featuredImage}
+          url={`${siteMetadata.siteUrl}/activities`}
+          eventStatus={ev.status}
+        />
+      ))}
 
-          <div className="mt-4 max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-accent/80 text-xs text-primary font-medium mb-4">
-              <Newspaper className="w-3.5 h-3.5" />
-              <span>Editorial Journal &amp; Announcements</span>
-            </div>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold text-charcoal tracking-tight leading-tight">
-              News &amp; Events
-            </h1>
-            <p className="text-lg text-charcoal-muted font-sans mt-4 leading-relaxed">
-              Exhibition announcements, association developments, workshop field reports, and critical essays on contemporary and traditional Nepali art.
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHeader
+        breadcrumbs={[{ label: "Events" }]}
+        eyebrow="Exhibitions & Programs"
+        title="Events & Activities"
+        description="Exhibitions, plein-air workshops, cultural gatherings, and stories from Spectrum Art Association."
+      />
 
-      {/* Featured Lead Story (Editorial Layout) */}
-      <section className="py-12 border-b border-charcoal-border/20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-[#FAF8F5] rounded-3xl overflow-hidden border border-charcoal-border/30 shadow-card hover:shadow-art transition-all duration-300">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              
-              <div className="lg:col-span-7 relative">
-                <div className="relative aspect-[16/10] bg-charcoal">
+      {/* Featured Event */}
+      {featuredEvent && (
+        <section className="py-12 sm:py-16 border-b border-accent">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="bg-secondary rounded-2xl overflow-hidden border border-accent">
+              <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
+                <div className="lg:col-span-7 relative aspect-[16/10] bg-charcoal">
                   <Image
-                    src={featuredArticle.featuredImage}
-                    alt={featuredArticle.title}
+                    src={featuredEvent.featuredImage}
+                    alt={featuredEvent.title}
                     fill
                     className="object-cover"
                     priority
+                    sizes="(max-width: 1024px) 100vw, 58vw"
                   />
-                  <div className="absolute top-4 left-4">
-                    <span className="px-3.5 py-1 rounded-full bg-primary text-white text-xs font-semibold uppercase tracking-wider shadow">
-                      Featured Story
-                    </span>
+                </div>
+
+                <div className="lg:col-span-5 p-7 sm:p-10 space-y-4">
+                  <span className="inline-block px-3 py-1 rounded-full bg-primary text-white text-[11px] font-semibold uppercase tracking-wider">
+                    Featured Event
+                  </span>
+
+                  <h2 className="text-2xl sm:text-3xl font-heading font-semibold text-charcoal leading-snug">
+                    {featuredEvent.title}
+                  </h2>
+
+                  <div className="space-y-1.5 text-xs text-charcoal-muted">
+                    <div className="flex items-center gap-2">
+                      <Calendar className="w-3.5 h-3.5 text-primary shrink-0" />
+                      <span>{featuredEvent.date}</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <MapPin className="w-3.5 h-3.5 text-primary shrink-0" />
+                      <span>{featuredEvent.location}</span>
+                    </div>
+                  </div>
+
+                  <p className="text-sm sm:text-base text-charcoal-muted leading-relaxed font-sans">
+                    {featuredEvent.description}
+                  </p>
+
+                  <div className="pt-2">
+                    <Link
+                      href="/activities"
+                      className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-white text-sm font-medium hover:bg-primary-hover transition-colors"
+                    >
+                      <span>View Details</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </Link>
                   </div>
                 </div>
               </div>
-
-              <div className="lg:col-span-5 p-8 sm:p-10 lg:pl-0 space-y-4">
-                <div className="flex items-center gap-3 text-xs text-charcoal-muted">
-                  <span className="font-semibold text-primary uppercase tracking-wider">
-                    {featuredArticle.category}
-                  </span>
-                  <span>•</span>
-                  <span>{featuredArticle.date}</span>
-                  <span>•</span>
-                  <span>{featuredArticle.readTime}</span>
-                </div>
-
-                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-charcoal hover:text-primary transition-colors leading-tight">
-                  <Link href={`/news/${featuredArticle.slug}`}>
-                    {featuredArticle.title}
-                  </Link>
-                </h2>
-
-                <p className="text-sm sm:text-base text-charcoal-muted leading-relaxed font-sans">
-                  {featuredArticle.excerpt}
-                </p>
-
-                <div className="pt-2">
-                  <Link
-                    href={`/news/${featuredArticle.slug}`}
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-primary-hover"
-                  >
-                    <span>Read Full Editorial</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
-                </div>
-              </div>
-
             </div>
+          </div>
+        </section>
+      )}
+
+      {/* Upcoming Events */}
+      <section className="py-14 sm:py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionHeader
+            eyebrow="Calendar"
+            title="Upcoming Events"
+            description="Scheduled exhibitions, workshops, and artist residencies."
+            align="left"
+          />
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            {upcomingEvents.map((event) => (
+              <EventCard
+                key={event.id}
+                title={event.title}
+                date={event.date}
+                location={event.location}
+                statusLabel="Upcoming"
+                image={event.featuredImage}
+                description={event.description}
+                href="/activities"
+              />
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Articles Grid & Category Filters */}
-      <section className="py-12 sm:py-16 lg:py-20">
+      {/* Past Events */}
+      <section className="py-14 sm:py-20 bg-secondary border-y border-accent">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
-          {/* Category Filter Pills */}
-          <div className="flex items-center gap-2 mb-10 overflow-x-auto pb-3 scrollbar-none">
-            <div className="flex items-center gap-1.5 shrink-0 pr-3 border-r border-charcoal-border/30 text-xs uppercase tracking-widest text-charcoal-subtle font-semibold">
-              <Filter className="w-3.5 h-3.5 text-primary" />
-              <span>Category:</span>
-            </div>
+          <SectionHeader
+            eyebrow="Archive"
+            title="Past Events"
+            description="Community workshops, interdisciplinary gatherings, and heritage sketch walks."
+            align="left"
+          />
 
-            {CATEGORIES.map((cat) => {
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            {pastEvents.map((event) => (
+              <EventCard
+                key={event.id}
+                title={event.title}
+                date={event.date}
+                location={event.location}
+                statusLabel="Past Event"
+                image={event.featuredImage}
+                description={event.description}
+                href="/activities"
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Event Gallery */}
+      {eventGalleryPhotos.length > 0 && (
+        <section className="py-14 sm:py-20 bg-white border-b border-accent">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <SectionHeader
+              eyebrow="Visual Moments"
+              title="Event Gallery"
+              description="Highlights from Spectrum exhibitions, workshops, and cultural programs."
+              align="left"
+            />
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {eventGalleryPhotos.map((photo) => (
+                <div
+                  key={photo.key}
+                  className="group rounded-2xl overflow-hidden border border-accent bg-secondary"
+                >
+                  <div className="relative aspect-[4/3] overflow-hidden">
+                    <Image
+                      src={photo.src}
+                      alt={`${photo.title} — ${photo.location}`}
+                      fill
+                      loading="lazy"
+                      className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    />
+                  </div>
+                  <div className="p-4 bg-white border-t border-accent/70">
+                    <p className="font-heading font-semibold text-sm text-charcoal line-clamp-1">
+                      {photo.title}
+                    </p>
+                    <p className="text-xs text-charcoal-muted mt-0.5 line-clamp-1">
+                      {photo.location}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Editorial Stories & Announcements */}
+      <section className="py-14 sm:py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionHeader
+            eyebrow="Journal & Updates"
+            title="Announcements & Articles"
+            description="Field reports, exhibition calls, and essays on Nepali visual art."
+            align="left"
+          />
+
+          <div className="flex items-center gap-2 mb-8 overflow-x-auto pb-2 scrollbar-none">
+            <div className="flex items-center gap-1.5 shrink-0 pr-2 text-xs uppercase tracking-widest text-charcoal-muted font-semibold">
+              <Filter className="w-3.5 h-3.5 text-primary" />
+            </div>
+            {STORY_CATEGORIES.map((cat) => {
               const isSelected = selectedCategory === cat;
               return (
                 <button
                   key={cat}
                   type="button"
                   onClick={() => setSelectedCategory(cat)}
-                  className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium tracking-wide whitespace-nowrap transition-all duration-200 ${
+                  className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-colors ${
                     isSelected
-                      ? "bg-primary text-white shadow-sm"
-                      : "bg-secondary text-charcoal hover:bg-accent/40"
+                      ? "bg-primary text-white"
+                      : "bg-secondary text-charcoal border border-accent hover:border-primary/40"
                   }`}
                 >
                   {cat}
@@ -138,70 +256,20 @@ export default function NewsPage() {
             })}
           </div>
 
-          {/* Cards Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             {filteredArticles.map((article) => (
-              <article
+              <EventCard
                 key={article.id}
-                className="group flex flex-col bg-[#FDFCFB] rounded-2xl overflow-hidden border border-charcoal-border/30 shadow-card hover:shadow-art transition-all duration-300 hover:-translate-y-1"
-              >
-                <div className="relative aspect-[16/10] bg-charcoal overflow-hidden">
-                  <Image
-                    src={article.featuredImage}
-                    alt={article.title}
-                    fill
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                  />
-                  <div className="absolute top-4 left-4">
-                    <span className="px-3 py-1 rounded-full bg-white/90 backdrop-blur-md text-xs font-semibold uppercase tracking-wider text-primary shadow-sm">
-                      {article.category}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between space-y-4">
-                  <div className="space-y-3">
-                    <div className="flex items-center gap-3 text-xs text-charcoal-subtle">
-                      <span className="flex items-center gap-1">
-                        <Calendar className="w-3.5 h-3.5 text-primary" />
-                        <span>{article.date}</span>
-                      </span>
-                      <span>•</span>
-                      <span className="flex items-center gap-1">
-                        <Clock className="w-3.5 h-3.5 text-primary" />
-                        <span>{article.readTime}</span>
-                      </span>
-                    </div>
-
-                    <h3 className="text-xl font-serif font-bold text-charcoal group-hover:text-primary transition-colors leading-snug">
-                      <Link href={`/news/${article.slug}`}>
-                        {article.title}
-                      </Link>
-                    </h3>
-
-                    <p className="text-xs sm:text-sm text-charcoal-muted leading-relaxed font-sans line-clamp-3">
-                      {article.excerpt}
-                    </p>
-                  </div>
-
-                  <div className="pt-4 border-t border-charcoal-border/20 flex items-center justify-between">
-                    <span className="text-xs font-medium text-charcoal-muted">
-                      By {article.author}
-                    </span>
-                    <Link
-                      href={`/news/${article.slug}`}
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:text-primary-hover group-hover:translate-x-0.5 transition-transform"
-                    >
-                      <span>Read Story</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </Link>
-                  </div>
-                </div>
-              </article>
+                title={article.title}
+                date={`${article.date} • ${article.readTime}`}
+                category={article.category}
+                image={article.featuredImage}
+                description={article.excerpt}
+                href={`/news/${article.slug}`}
+                linkLabel="Read Article"
+              />
             ))}
           </div>
-
         </div>
       </section>
     </div>

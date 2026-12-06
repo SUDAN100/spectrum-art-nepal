@@ -4,27 +4,18 @@ import { AboutPreview } from "@/components/home/AboutPreview";
 import { VisionSection } from "@/components/home/VisionSection";
 import { FeaturedGallery } from "@/components/home/FeaturedGallery";
 import { ArtistPreview } from "@/components/home/ArtistPreview";
+import { EventsPreview } from "@/components/home/EventsPreview";
 import { CommunityCta } from "@/components/home/CommunityCta";
 
 export default function HomePage() {
   return (
     <>
-      {/* 2. Hero Section */}
       <HeroSection />
-
-      {/* 3. About Spectrum */}
       <AboutPreview />
-
-      {/* 4. Our Vision */}
       <VisionSection />
-
-      {/* 5. Featured Art Gallery */}
       <FeaturedGallery />
-
-      {/* 7. Meet Our Artists */}
       <ArtistPreview />
-
-      {/* 8. Join Our Community */}
+      <EventsPreview />
       <CommunityCta />
     </>
   );
