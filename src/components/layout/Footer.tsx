@@ -75,7 +75,7 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/committee" className="text-[#BFB7AC] hover:text-white transition-colors">
-                  Executive Committee
+                  Board Member
                 </Link>
               </li>
               <li>

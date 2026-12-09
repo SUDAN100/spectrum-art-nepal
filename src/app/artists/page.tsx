@@ -113,7 +113,7 @@ export default function ArtistsPage() {
                 <PortraitProfileCard
                   key={artist.id}
                   name={artist.name}
-                  role={artist.discipline || "Visual Art"}
+                  role={artist.discipline || "Visual Artists"}
                   roleIcon={<Palette className="w-3.5 h-3.5 shrink-0" />}
                   bio={artist.bio}
                   location={artist.location}

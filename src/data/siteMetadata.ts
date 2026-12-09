@@ -37,7 +37,7 @@ export const siteMetadata = {
 export const navItems: NavItem[] = [
   { name: "Home", href: "/" },
   { name: "About", href: "/about" },
-  { name: "Committee", href: "/committee" },
+  { name: "Board Member", href: "/committee" },
   { name: "Gallery", href: "/gallery" },
   { name: "Member", href: "/artists" },
   { name: "Events", href: "/news" },

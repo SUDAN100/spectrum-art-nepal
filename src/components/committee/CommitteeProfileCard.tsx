@@ -31,7 +31,7 @@ export function CommitteeProfileCard({ member }: CommitteeProfileCardProps) {
       bio={member.bio}
       location={member.location}
       image={member.image}
-      footerLabel={isAdvisor ? "Advisory Council" : "Executive Body"}
+      footerLabel={isAdvisor ? "Advisory Council" : undefined}
       surface="cream"
     />
   );

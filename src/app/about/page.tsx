@@ -23,7 +23,6 @@ export default function AboutPage() {
         breadcrumbs={[{ label: "About" }]}
         eyebrow={`Estd. ${organizationInfo.establishedBS} • DAO Kathmandu`}
         title="About Spectrum Art Association"
-        description="Promoting Nepali art, supporting visual artists, and connecting communities through creative expression."
       />
 
       {/* About & Our History */}
@@ -64,7 +63,7 @@ export default function AboutPage() {
               </div>
             </div>
 
-            <div className="lg:col-span-6 space-y-5">
+            <div className="lg:col-span-6">
               <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-accent bg-secondary">
                 <Image
                   src="https://images.unsplash.com/photo-1531243269054-5ebf6f34081e?auto=format&fit=crop&w=1200&q=80"
@@ -74,32 +73,6 @@ export default function AboutPage() {
                   priority
                   sizes="(max-width: 1024px) 100vw, 50vw"
                 />
-              </div>
-
-              <div className="grid grid-cols-2 gap-4">
-                <div className="p-5 rounded-2xl bg-secondary border border-accent">
-                  <p className="text-[11px] uppercase tracking-wider text-primary font-semibold">
-                    Established
-                  </p>
-                  <p className="text-2xl font-heading font-semibold text-charcoal mt-1">
-                    {organizationInfo.establishedBS}
-                  </p>
-                  <p className="text-xs text-charcoal-muted mt-0.5">
-                    {organizationInfo.establishedAD}
-                  </p>
-                </div>
-
-                <div className="p-5 rounded-2xl bg-secondary border border-accent">
-                  <p className="text-[11px] uppercase tracking-wider text-primary font-semibold">
-                    Registration
-                  </p>
-                  <p className="text-2xl font-heading font-semibold text-charcoal mt-1">
-                    DAO Kathmandu
-                  </p>
-                  <p className="text-xs text-charcoal-muted mt-0.5">
-                    District Administration Office
-                  </p>
-                </div>
               </div>
             </div>
           </div>

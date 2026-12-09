@@ -45,33 +45,6 @@ export function HeroSection() {
                 <span>Explore Gallery</span>
               </Link>
             </div>
-
-            <div className="pt-6 border-t border-accent grid grid-cols-3 gap-4 text-center lg:text-left max-w-lg mx-auto lg:mx-0">
-              <div>
-                <p className="text-xl sm:text-2xl font-heading font-semibold text-charcoal">
-                  2060 B.S.
-                </p>
-                <p className="text-xs text-charcoal-muted mt-0.5">
-                  Founded in Nepal
-                </p>
-              </div>
-              <div>
-                <p className="text-xl sm:text-2xl font-heading font-semibold text-charcoal">
-                  Nationwide
-                </p>
-                <p className="text-xs text-charcoal-muted mt-0.5">
-                  District Programs
-                </p>
-              </div>
-              <div>
-                <p className="text-xl sm:text-2xl font-heading font-semibold text-charcoal">
-                  DAO Regd.
-                </p>
-                <p className="text-xs text-charcoal-muted mt-0.5">
-                  Kathmandu
-                </p>
-              </div>
-            </div>
           </div>
 
           {/* Artwork Visual Column */}

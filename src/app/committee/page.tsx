@@ -7,9 +7,9 @@ import { executiveCommittee, advisors } from "@/data/committee";
 import { organizationInfo } from "@/data/organization";
 
 export const metadata: Metadata = {
-  title: "Executive Committee & Advisors | Spectrum Art Association",
+  title: "Board Member & Advisors | Spectrum Art Association",
   description:
-    "Meet the Executive Committee and Advisory Council guiding Spectrum Art Association in Kathmandu, Nepal.",
+    "Meet the Board Members and Advisory Council guiding Spectrum Art Association in Kathmandu, Nepal.",
   alternates: {
     canonical: "/committee",
   },
@@ -21,21 +21,16 @@ export default function CommitteePage() {
       <PageHeader
         breadcrumbs={[
           { label: "About", href: "/about" },
-          { label: "Committee" },
+          { label: "Board Member" },
         ]}
         eyebrow="Leadership & Governance"
-        title="Executive Committee & Advisors"
-        description="The dedicated office bearers, board members, and advisors guiding Spectrum Art Association since 2060 B.S."
+        title="Board Member & Advisors"
       />
 
-      {/* Executive Committee */}
+      {/* Board Member */}
       <section className="py-16 sm:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeader
-            eyebrow="Executive Body"
-            title="Executive Committee"
-            description="Office bearers and board members leading our exhibitions, workshops, and community outreach."
-          />
+          <SectionHeader title="Board Member" />
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-8">
             {executiveCommittee.map((member) => (
