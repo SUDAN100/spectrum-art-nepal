@@ -9,11 +9,11 @@ interface LogoProps {
 }
 
 export function Logo({ variant = "light", className = "", size = "md" }: LogoProps) {
-  // Sizing preserving 923:229 aspect ratio (~4.03:1)
+  // Sizing preserving 1024:271 aspect ratio (~3.78:1)
   const sizeConfig = {
-    sm: { width: 153, height: 38, className: "h-9 w-auto" },
-    md: { width: 185, height: 46, className: "h-11 sm:h-12 w-auto" },
-    lg: { width: 233, height: 58, className: "h-14 w-auto" },
+    sm: { width: 144, height: 38, className: "h-9 w-auto" },
+    md: { width: 174, height: 46, className: "h-11 sm:h-12 w-auto" },
+    lg: { width: 219, height: 58, className: "h-14 w-auto" },
   }[size];
 
   const isDark = variant === "dark";
@@ -44,28 +44,24 @@ export function Logo({ variant = "light", className = "", size = "md" }: LogoPro
       aria-label="Spectrum Art Association - Celebrating Art, Culture & Creative Expression"
     >
       {isDark ? (
-        /* Preserves 100% original logo colors with clean gallery backing plate for dark footer */
         <div className="bg-white/95 hover:bg-white px-3.5 py-1.5 rounded-xl border border-accent/40 shadow-sm transition-all duration-300 group-hover:shadow-md">
           <Image
-            src="/images/spectrum-logo.png"
+            src="/images/spectrum-logo.jpg"
             alt="Spectrum Art Association Logo"
             width={sizeConfig.width}
             height={sizeConfig.height}
-            style={{ width: "auto", height: "auto" }}
-            className={`${sizeConfig.className} object-contain transition-transform duration-300 group-hover:scale-[1.02]`}
+            className={`${sizeConfig.className} object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-[1.02]`}
             priority
           />
         </div>
       ) : (
-        /* Light navbar display - transparent PNG seamlessly blending into white/off-white background */
         <div className="relative py-0.5">
           <Image
-            src="/images/spectrum-logo.png"
+            src="/images/spectrum-logo.jpg"
             alt="Spectrum Art Association Logo"
             width={sizeConfig.width}
             height={sizeConfig.height}
-            style={{ width: "auto", height: "auto" }}
-            className={`${sizeConfig.className} object-contain transition-transform duration-300 group-hover:scale-[1.02]`}
+            className={`${sizeConfig.className} object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-[1.02]`}
             priority
           />
         </div>
