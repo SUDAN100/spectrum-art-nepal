@@ -145,11 +145,25 @@ export function Footer() {
                   {organizationInfo.contact.emailPlaceholder}
                 </a>
               </li>
-              <li className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-primary shrink-0" />
-                <span>{organizationInfo.contact.phonePlaceholder}</span>
+              <li className="flex items-start gap-2.5">
+                <Phone className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                <div className="space-y-0.5">
+                  {organizationInfo.contact.phones.map((num) => (
+                    <a
+                      key={num}
+                      href={`tel:+977${num.replace(/[^0-9]/g, "")}`}
+                      className="block hover:text-white transition-colors"
+                    >
+                      {num}
+                    </a>
+                  ))}
+                </div>
               </li>
             </ul>
+
+            <p className="text-xs text-[#BFB7AC] font-sans">
+              Registration No. {organizationInfo.registrationNumber}
+            </p>
 
             <div className="pt-2">
               <Link

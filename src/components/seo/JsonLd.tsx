@@ -25,6 +25,16 @@ export function OrganizationJsonLd() {
     logo: `${siteMetadata.siteUrl}/images/spectrum-logo.jpg`,
     description: organizationInfo.officialOverview,
     foundingDate: "2003",
+    email: organizationInfo.contact.emailPlaceholder,
+    telephone: organizationInfo.contact.phones.map(
+      (p) => `+977-${p}`
+    ),
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Kathmandu-17",
+      addressLocality: "Kathmandu",
+      addressCountry: "NP",
+    },
     foundingLocation: {
       "@type": "Place",
       name: "Kathmandu, Nepal",

@@ -4,8 +4,9 @@ export const organizationInfo = {
   tagline: "Celebrating Art, Culture & Creative Expression.",
   establishedBS: "2060 B.S.",
   establishedAD: "2003 A.D.",
-  registration: "Registered with the District Administration Office, Kathmandu",
-  registrationShort: "DAO Kathmandu Regd.",
+  registration: "Registered with the District Administration Office, Kathmandu (Regd. No. 20/061/062)",
+  registrationNumber: "20/061/062",
+  registrationShort: "DAO Kathmandu Regd. No. 20/061/062",
   officialOverview:
     "Established in 2060 B.S. and registered with the District Administration Office, Kathmandu, Spectrum Art Association has been actively working to promote Nepali art, support artists, and expand the boundaries of artistic expression.",
   detailedBackground: [
@@ -55,14 +56,15 @@ export const organizationInfo = {
     background: "#FFFFFF"
   },
   contact: {
-    addressPlaceholder: "Kathmandu, Nepal (Official Office Address)",
-    emailPlaceholder: "info@spectrumartnepal.org",
-    phonePlaceholder: "+977-1-4XXXXXX / +977-98XXXXXXXX",
+    addressPlaceholder: "Kathmandu-17, Nepal",
+    emailPlaceholder: "spectrum.artnepal@gmail.com",
+    phonePlaceholder: "98511-47134 / 98512-16766",
+    phones: ["98511-47134", "98512-16766"],
     hoursPlaceholder: "Sunday – Friday: 10:00 AM – 5:00 PM",
     socialLinks: {
-      facebook: "https://facebook.com/spectrumartnepal",
-      instagram: "https://instagram.com/spectrumartnepal",
-      youtube: "https://youtube.com/@spectrumartnepal"
+      facebook: "https://www.facebook.com/TheScreenScout/reels/",
+      instagram: "https://www.instagram.com/spectrum.artnepal/",
+      youtube: "https://www.youtube.com/@SpectrumArtNepal"
     }
   }
 };

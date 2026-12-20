@@ -3,9 +3,10 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Phone, Mail } from "lucide-react";
 import { Logo } from "./Logo";
 import { navItems } from "@/data/siteMetadata";
+import { organizationInfo } from "@/data/organization";
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -193,13 +194,35 @@ export function Navbar() {
               Contact Us
             </Link>
 
+            {/* Official Contact Details */}
+            <div className="mt-5 flex flex-col items-center gap-2 text-xs text-charcoal-muted">
+              <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+                {organizationInfo.contact.phones.map((num) => (
+                  <a
+                    key={num}
+                    href={`tel:+977${num.replace(/[^0-9]/g, "")}`}
+                    onClick={() => setIsOpen(false)}
+                    className="inline-flex items-center gap-1.5 hover:text-primary transition-colors"
+                  >
+                    <Phone className="w-3.5 h-3.5 text-primary shrink-0" />
+                    <span>{num}</span>
+                  </a>
+                ))}
+              </div>
+              <a
+                href={`mailto:${organizationInfo.contact.emailPlaceholder}`}
+                onClick={() => setIsOpen(false)}
+                className="inline-flex items-center gap-1.5 hover:text-primary transition-colors break-all"
+              >
+                <Mail className="w-3.5 h-3.5 text-primary shrink-0" />
+                <span>{organizationInfo.contact.emailPlaceholder}</span>
+              </a>
+            </div>
+
             {/* Organization Tagline & Legal Registration */}
-            <div className="text-center mt-5 space-y-1">
+            <div className="text-center mt-4 space-y-1">
               <p className="text-xs text-charcoal-muted font-medium">
-                Spectrum Art Association • Estd. 2060 B.S.
-              </p>
-              <p className="text-[11px] text-charcoal-subtle">
-                Registered with District Administration Office, Kathmandu
+                {organizationInfo.name} • Regd. No. {organizationInfo.registrationNumber}
               </p>
             </div>
           </div>

@@ -66,8 +66,8 @@ export default function AboutPage() {
             <div className="lg:col-span-6">
               <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-accent bg-secondary">
                 <Image
-                  src="https://images.unsplash.com/photo-1531243269054-5ebf6f34081e?auto=format&fit=crop&w=1200&q=80"
-                  alt="Spectrum Art Association exhibition in Kathmandu"
+                  src="/images/about/spectrum-association-gathering.jpg"
+                  alt="Spectrum Art Association members and advisors gathering"
                   fill
                   className="object-cover"
                   priority

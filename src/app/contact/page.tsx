@@ -132,7 +132,7 @@ function ContactFormInner() {
             htmlFor="contact-name"
             className="text-xs font-semibold text-charcoal"
           >
-            Name <span className="text-primary">*</span>
+            Full Name <span className="text-primary">*</span>
           </label>
           <input
             id="contact-name"
@@ -159,7 +159,7 @@ function ContactFormInner() {
             htmlFor="contact-email"
             className="text-xs font-semibold text-charcoal"
           >
-            Email <span className="text-primary">*</span>
+            Email Address <span className="text-primary">*</span>
           </label>
           <input
             id="contact-email"
@@ -190,7 +190,7 @@ function ContactFormInner() {
             htmlFor="contact-phone"
             className="text-xs font-semibold text-charcoal"
           >
-            Phone
+            Phone Number
           </label>
           <input
             id="contact-phone"
@@ -199,7 +199,7 @@ function ContactFormInner() {
             onChange={(e) =>
               setFormData({ ...formData, phone: e.target.value })
             }
-            placeholder="+977-98XXXXXXXX"
+            placeholder="Your phone number"
             className="w-full px-4 py-3 rounded-xl bg-secondary border border-accent text-sm text-charcoal placeholder:text-charcoal-muted focus:outline-none focus:bg-white focus:border-primary transition-colors"
           />
         </div>
@@ -258,7 +258,7 @@ function ContactFormInner() {
         disabled={isSubmitting}
         className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-primary text-white text-sm font-medium hover:bg-primary-hover transition-colors disabled:opacity-60"
       >
-        <span>{isSubmitting ? "Sending..." : "Submit Message"}</span>
+        <span>{isSubmitting ? "Sending..." : "Send Message"}</span>
         <Send className="w-4 h-4" />
       </button>
     </form>
@@ -283,10 +283,10 @@ export default function ContactPage() {
               <div className="p-6 rounded-2xl bg-secondary border border-accent space-y-5">
                 <div>
                   <h2 className="text-2xl font-heading font-semibold text-charcoal">
-                    Association Office
+                    {organizationInfo.name}
                   </h2>
                   <p className="text-sm text-charcoal-muted mt-1 leading-relaxed">
-                    {organizationInfo.registration}
+                    Registration No. {organizationInfo.registrationNumber}
                   </p>
                 </div>
 
@@ -322,12 +322,20 @@ export default function ContactPage() {
                     <Phone className="w-4 h-4 text-primary shrink-0 mt-1" />
                     <div>
                       <p className="text-xs font-semibold uppercase tracking-wider text-charcoal-muted">
-                        Phone
+                        Contact
                       </p>
-                      <p className="text-sm text-charcoal mt-0.5">
-                        {organizationInfo.contact.phonePlaceholder}
-                      </p>
-                      <p className="text-xs text-charcoal-muted mt-0.5">
+                      <div className="text-sm text-charcoal mt-0.5 space-y-0.5">
+                        {organizationInfo.contact.phones.map((num) => (
+                          <a
+                            key={num}
+                            href={`tel:+977${num.replace(/[^0-9]/g, "")}`}
+                            className="block hover:text-primary transition-colors"
+                          >
+                            {num}
+                          </a>
+                        ))}
+                      </div>
+                      <p className="text-xs text-charcoal-muted mt-1">
                         {organizationInfo.contact.hoursPlaceholder}
                       </p>
                     </div>
