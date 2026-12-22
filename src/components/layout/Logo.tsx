@@ -46,22 +46,22 @@ export function Logo({ variant = "light", className = "", size = "md" }: LogoPro
       {isDark ? (
         <div className="bg-white/95 hover:bg-white px-3.5 py-1.5 rounded-xl border border-accent/40 shadow-sm transition-all duration-300 group-hover:shadow-md">
           <Image
-            src="/images/spectrum-logo.jpg"
+            src="/images/spectrum-logo.png"
             alt="Spectrum Art Association Logo"
             width={sizeConfig.width}
             height={sizeConfig.height}
-            className={`${sizeConfig.className} object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-[1.02]`}
+            className={`${sizeConfig.className} object-contain transition-transform duration-300 group-hover:scale-[1.02]`}
             priority
           />
         </div>
       ) : (
         <div className="relative py-0.5">
           <Image
-            src="/images/spectrum-logo.jpg"
+            src="/images/spectrum-logo.png"
             alt="Spectrum Art Association Logo"
             width={sizeConfig.width}
             height={sizeConfig.height}
-            className={`${sizeConfig.className} object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-[1.02]`}
+            className={`${sizeConfig.className} object-contain transition-transform duration-300 group-hover:scale-[1.02]`}
             priority
           />
         </div>
