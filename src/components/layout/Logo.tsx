@@ -9,11 +9,11 @@ interface LogoProps {
 }
 
 export function Logo({ variant = "light", className = "", size = "md" }: LogoProps) {
-  // Sizing preserving 1024:271 aspect ratio (~3.78:1)
+  // Sizing preserving 1024:302 aspect ratio (~3.39:1)
   const sizeConfig = {
-    sm: { width: 144, height: 38, className: "h-9 w-auto" },
-    md: { width: 174, height: 46, className: "h-11 sm:h-12 w-auto" },
-    lg: { width: 219, height: 58, className: "h-14 w-auto" },
+    sm: { width: 129, height: 38, className: "h-9 w-auto" },
+    md: { width: 156, height: 46, className: "h-11 sm:h-12 w-auto" },
+    lg: { width: 197, height: 58, className: "h-14 w-auto" },
   }[size];
 
   const isDark = variant === "dark";
