@@ -12,11 +12,11 @@ export function AboutPreview() {
           <div className="lg:col-span-5 order-2 lg:order-1">
             <div className="relative aspect-[4/5] rounded-2xl overflow-hidden border border-accent bg-secondary">
               <Image
-                src="https://images.unsplash.com/photo-1582555172866-f73bb12a2ab3?auto=format&fit=crop&w=1000&q=80"
-                alt="Nepali visual art studio and heritage composition"
+                src="/assets/aistudio/WhatsApp_Image_2026-12-22_at_6.21.44_PM__5__83e89ee7.jpeg"
+                alt="Timeless Brick & Smile — original Nepali painting from Spectrum Art Association"
                 fill
                 loading="lazy"
-                className="object-cover"
+                className="object-cover object-top"
                 sizes="(max-width: 1024px) 100vw, 42vw"
               />
             </div>

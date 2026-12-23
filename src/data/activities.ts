@@ -15,7 +15,7 @@ export const corePrograms: ProgramOverview[] = [
     tagline: "Curated Galleries Across Nepal",
     description:
       "Showcasing original paintings, sculptures, drawings, and contemporary installations to elevate Nepali art both nationally and internationally.",
-    image: "https://images.unsplash.com/photo-1531243269054-5ebf6f34081e?auto=format&fit=crop&w=1000&q=80",
+    image: "/assets/aistudio/WhatsApp_Image_2026-12-22_at_6.21.44_PM__4__aefeceaf.jpeg",
   },
   {
     type: "Art Workshops",
@@ -23,7 +23,7 @@ export const corePrograms: ProgramOverview[] = [
     tagline: "Hands-on Mentorship",
     description:
       "Interactive training in watercolor, oil painting, traditional Paubha techniques, bronze casting, and modern mixed media led by veteran artists.",
-    image: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1000&q=80",
+    image: "/assets/aistudio/WhatsApp_Image_2026-12-22_at_6.21.45_PM_efdc817e.jpeg",
   },
   {
     type: "Cultural Programs",
@@ -31,7 +31,7 @@ export const corePrograms: ProgramOverview[] = [
     tagline: "Celebrating Nepali Traditions",
     description:
       "Connecting traditional craftsmanship and indigenous visual styles with community cultural celebrations and heritage preservation initiatives.",
-    image: "https://images.unsplash.com/photo-1578925518470-4def7a0f08bb?auto=format&fit=crop&w=1000&q=80",
+    image: "/assets/aistudio/WhatsApp_Image_2026-12-22_at_6.21.44_PM__10__67707569.jpeg",
   },
   {
     type: "Artist Collaborations",
@@ -39,7 +39,7 @@ export const corePrograms: ProgramOverview[] = [
     tagline: "Uniting Diverse Disciplines",
     description:
       "Creating fertile ground where painters, sculptors, poets, musicians, and performers collaborate on multi-sensory artistic projects.",
-    image: "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1000&q=80",
+    image: "/assets/aistudio/WhatsApp_Image_2026-12-22_at_6.21.44_PM__7__ee17f7ad.jpeg",
   },
   {
     type: "Creative Events",
@@ -47,7 +47,7 @@ export const corePrograms: ProgramOverview[] = [
     tagline: "Critical Discourse & Public Engagement",
     description:
       "Fostering thoughtful dialogue through art seminars, public live painting demonstrations, panel discussions, and artist-in-residence programs.",
-    image: "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=1000&q=80",
+    image: "/assets/aistudio/WhatsApp_Image_2026-12-22_at_6.21.44_PM_c649d23a.jpeg",
   },
   {
     type: "Art & Tourism Activities",
@@ -55,19 +55,19 @@ export const corePrograms: ProgramOverview[] = [
     tagline: "Connecting Art Across Nepal's Districts",
     description:
       "Organizing traveling plein-air painting camps across Himalayan vistas and cultural towns to connect artistic heritage with sustainable cultural tourism.",
-    image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80",
+    image: "/assets/aistudio/WhatsApp_Image_2026-12-22_at_6.21.44_PM__11__e080ba41.jpeg",
   },
 ];
 
 export const activitiesData: Activity[] = [
-  // Upcoming Events (Editable sample entries)
+  // Upcoming Events
   {
     id: "act-up-1",
     slug: "national-spring-art-salon",
     title: "National Spring Art Salon & Exhibition",
     type: "Art Exhibitions",
     status: "upcoming",
-    featuredImage: "https://images.unsplash.com/photo-1531243269054-5ebf6f34081e?auto=format&fit=crop&w=1200&q=80",
+    featuredImage: "/assets/aistudio/WhatsApp_Image_2026-12-22_at_6.21.44_PM__4__aefeceaf.jpeg",
     date: "Coming Soon (Season 2081/2082 B.S.)",
     location: "Nepal Art Council, Babarmahal, Kathmandu",
     description:
@@ -78,8 +78,8 @@ export const activitiesData: Activity[] = [
       "Daily curatorial walkthroughs and artist talks are scheduled throughout the exhibition period."
     ],
     additionalPhotos: [
-      "https://images.unsplash.com/photo-1582555172866-f73bb12a2ab3?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1549490349-8643362247b5?auto=format&fit=crop&w=800&q=80",
+      "/assets/aistudio/WhatsApp_Image_2026-12-22_at_6.21.44_PM__8__0ec49345.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-12-22_at_6.21.44_PM_c649d23a.jpeg",
     ],
   },
   {
@@ -88,7 +88,7 @@ export const activitiesData: Activity[] = [
     title: "Himalayan Plein-Air Painting Camp & Workshop",
     type: "Art & Tourism Activities",
     status: "upcoming",
-    featuredImage: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
+    featuredImage: "/assets/aistudio/WhatsApp_Image_2026-12-22_at_6.21.44_PM__11__e080ba41.jpeg",
     date: "Scheduled Event (Announcement Pending)",
     location: "Pokhara & Annapurna Foothills, Kaski",
     description:
@@ -98,18 +98,18 @@ export const activitiesData: Activity[] = [
       "Concludes with an open-air village exhibition engaging local schools, residents, and visitors."
     ],
     additionalPhotos: [
-      "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=800&q=80",
+      "/assets/aistudio/WhatsApp_Image_2026-12-22_at_6.21.44_PM__13__6293d83a.jpeg",
     ],
   },
 
-  // Past Events (Association's established history across Kathmandu and districts)
+  // Past Events
   {
     id: "act-past-1",
     slug: "inter-district-art-outreach-program",
     title: "Inter-District Art Outreach & Youth Workshop",
     type: "Art Workshops",
     status: "past",
-    featuredImage: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1200&q=80",
+    featuredImage: "/assets/aistudio/WhatsApp_Image_2026-12-22_at_6.21.44_PM__10__67707569.jpeg",
     date: "Past Program",
     location: "Janakpur & Mithila Cultural Corridor",
     description:
@@ -119,8 +119,8 @@ export const activitiesData: Activity[] = [
       "Culminated in a communal wall mural celebrating shared folkloric stories and cultural solidarity."
     ],
     additionalPhotos: [
-      "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1580136579312-94651dfd596d?auto=format&fit=crop&w=800&q=80",
+      "/assets/aistudio/WhatsApp_Image_2026-12-22_at_6.21.44_PM__3__adfa05c4.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-12-22_at_6.21.44_PM__12__f04c5637.jpeg",
     ],
   },
   {
@@ -129,7 +129,7 @@ export const activitiesData: Activity[] = [
     title: "Art & Music Confluence: Resonance in Clay and Bronze",
     type: "Artist Collaborations",
     status: "past",
-    featuredImage: "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=1200&q=80",
+    featuredImage: "/assets/aistudio/WhatsApp_Image_2026-12-22_at_6.21.44_PM__7__ee17f7ad.jpeg",
     date: "Past Program",
     location: "Patan Durbar Square Precinct, Lalitpur",
     description:
@@ -139,8 +139,8 @@ export const activitiesData: Activity[] = [
       "The documented proceedings and photographic catalogue were archived for educational distribution."
     ],
     additionalPhotos: [
-      "https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1518998053901-5348d3961a04?auto=format&fit=crop&w=800&q=80",
+      "/assets/aistudio/WhatsApp_Image_2026-12-22_at_6.21.44_PM__2__a22d3fda.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-12-22_at_6.21.44_PM__1__6bfe14f1.jpeg",
     ],
   },
   {
@@ -149,7 +149,7 @@ export const activitiesData: Activity[] = [
     title: "Heritage Sketch Walk & Preservation Symposium",
     type: "Creative Events",
     status: "past",
-    featuredImage: "https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?auto=format&fit=crop&w=1200&q=80",
+    featuredImage: "/assets/aistudio/WhatsApp_Image_2026-12-22_at_6.21.44_PM__5__83e89ee7.jpeg",
     date: "Past Program",
     location: "Bhaktapur Ancient Quarter",
     description:
@@ -159,7 +159,7 @@ export const activitiesData: Activity[] = [
       "Highlighted the crucial role of observational drawing in cultural preservation and restoration records."
     ],
     additionalPhotos: [
-      "https://images.unsplash.com/photo-1541701494587-cb58502866ab?auto=format&fit=crop&w=800&q=80",
+      "/assets/aistudio/WhatsApp_Image_2026-12-22_at_6.21.44_PM__6__80be1747.jpeg",
     ],
   },
 ];

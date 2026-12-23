@@ -48,17 +48,23 @@ export function HeroSection() {
           </div>
 
           {/* Artwork Visual Column */}
-          <div className="lg:col-span-6">
-            <div className="relative aspect-[4/3] sm:aspect-[5/4] w-full rounded-2xl overflow-hidden border border-accent bg-white shadow-card">
+          <div className="lg:col-span-6 space-y-3">
+            <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden border border-accent bg-white shadow-card">
               <Image
-                src="https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=1200&q=85"
-                alt="Featured painting from Spectrum Art Association"
+                src="/assets/aistudio/WhatsApp_Image_2026-12-22_at_6.21.44_PM__4__aefeceaf.jpeg"
+                alt="Heritage Reverberations of Kathmandu Valley by Durga Bdr. Bhandari — Spectrum Art Association"
                 fill
                 className="object-cover"
                 priority
                 sizes="(max-width: 1024px) 100vw, 50vw"
               />
             </div>
+            <p className="text-xs text-charcoal-muted text-center lg:text-right font-sans">
+              <span className="font-medium text-charcoal">
+                Heritage Reverberations of Kathmandu Valley
+              </span>{" "}
+              — Durga Bdr. Bhandari, 2026
+            </p>
           </div>
         </div>
       </div>

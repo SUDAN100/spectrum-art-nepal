@@ -23,11 +23,23 @@ export default function GalleryPage() {
   const [selectedCategory, setSelectedCategory] = useState<CategoryType>("All");
   const [activeArtwork, setActiveArtwork] = useState<Artwork | null>(null);
 
+  const publishedArtworks = useMemo(
+    () => artworksData.filter((a) => a.published !== false),
+    []
+  );
+
+  const visibleCategories = useMemo(
+    () =>
+      CATEGORIES.filter(
+        (cat) => cat === "All" || publishedArtworks.some((art) => art.category === cat)
+      ),
+    [publishedArtworks]
+  );
+
   const filteredArtworks = useMemo(() => {
-    const published = artworksData.filter((a) => a.published !== false);
-    if (selectedCategory === "All") return published;
-    return published.filter((art) => art.category === selectedCategory);
-  }, [selectedCategory]);
+    if (selectedCategory === "All") return publishedArtworks;
+    return publishedArtworks.filter((art) => art.category === selectedCategory);
+  }, [publishedArtworks, selectedCategory]);
 
   const currentIndex = activeArtwork
     ? filteredArtworks.findIndex((a) => a.id === activeArtwork.id)
@@ -51,7 +63,7 @@ export default function GalleryPage() {
               <span className="hidden sm:inline">Filter:</span>
             </div>
 
-            {CATEGORIES.map((cat) => {
+            {visibleCategories.map((cat) => {
               const isSelected = selectedCategory === cat;
               return (
                 <button

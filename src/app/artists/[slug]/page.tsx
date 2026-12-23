@@ -230,15 +230,17 @@ export default async function ArtistDetailPage({ params }: ArtistPageProps) {
                         href="/gallery"
                         className="group rounded-2xl overflow-hidden border border-accent bg-secondary hover:border-primary/40 transition-colors"
                       >
-                        <div className="relative aspect-[4/3] overflow-hidden bg-white">
-                          <Image
-                            src={art.image}
-                            alt={art.title}
-                            fill
-                            loading="lazy"
-                            className="object-cover group-hover:scale-105 transition-transform duration-500"
-                            sizes="(max-width: 768px) 100vw, 40vw"
-                          />
+                        <div className="relative aspect-[4/3] overflow-hidden bg-white p-2">
+                          <div className="relative w-full h-full">
+                            <Image
+                              src={art.image}
+                              alt={art.alt || art.title}
+                              fill
+                              loading="lazy"
+                              className="object-contain group-hover:scale-[1.03] transition-transform duration-500"
+                              sizes="(max-width: 768px) 100vw, 40vw"
+                            />
+                          </div>
                         </div>
                         <div className="p-4">
                           <h3 className="font-heading font-semibold text-charcoal text-base group-hover:text-primary transition-colors">
