@@ -2,6 +2,12 @@ import React from "react";
 import { siteMetadata } from "@/data/siteMetadata";
 import { organizationInfo } from "@/data/organization";
 
+function toAbsoluteUrl(path: string): string {
+  if (/^https?:\/\//i.test(path)) return path;
+  const baseUrl = siteMetadata.siteUrl.replace(/\/+$/, "");
+  return `${baseUrl}${path.startsWith("/") ? "" : "/"}${path}`;
+}
+
 interface JsonLdProps {
   data: Record<string, unknown>;
 }
@@ -116,7 +122,7 @@ export function ArticleJsonLd({
     "@type": "Article",
     headline: title,
     description,
-    image,
+    image: toAbsoluteUrl(image),
     datePublished,
     author: {
       "@type": "Person",
@@ -158,7 +164,7 @@ export function PersonJsonLd({
     name,
     jobTitle,
     description,
-    ...(image ? { image } : {}),
+    ...(image ? { image: toAbsoluteUrl(image) } : {}),
     url,
     worksFor: {
       "@type": "Organization",
@@ -189,7 +195,7 @@ export function EventJsonLd({
     "@type": "Event",
     name,
     description,
-    ...(image ? { image } : {}),
+    ...(image ? { image: toAbsoluteUrl(image) } : {}),
     url,
     eventStatus:
       eventStatus === "upcoming"
