@@ -20,7 +20,19 @@ export async function GET(req: Request) {
     console.error('Auto-seed check failed:', err);
   }
 
-  return NextResponse.json({ user: auth.user });
+  let hasPassword = false;
+  try {
+    const [row] = await db
+      .select({ passwordHash: profiles.passwordHash })
+      .from(profiles)
+      .where(eq(profiles.id, auth.user.id))
+      .limit(1);
+    hasPassword = Boolean(row?.passwordHash);
+  } catch {
+    hasPassword = false;
+  }
+
+  return NextResponse.json({ user: { ...auth.user, hasPassword } });
 }
 
 const patchMeSchema = z.object({

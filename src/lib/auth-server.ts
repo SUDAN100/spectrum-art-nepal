@@ -4,6 +4,7 @@ import { NextResponse } from 'next/server';
 import { db } from '../db/index.ts';
 import { activityLogs, profiles } from '../db/schema.ts';
 import { adminAuth } from './firebase-admin.ts';
+import { verifyCmsSessionToken } from './password-auth.ts';
 
 export type CmsRole = 'super_admin' | 'editor' | 'author';
 
@@ -113,22 +114,52 @@ export async function requireCmsUser(
   req: Request,
   minRole: CmsRole = 'author'
 ): Promise<{ user: AuthenticatedProfile; errorResponse: null } | { user: null; errorResponse: NextResponse }> {
-  const decoded = await verifyBearerRequest(req);
-  if (!decoded || !decoded.email) {
+  const authHeader = req.headers.get('authorization');
+  if (!authHeader || !authHeader.startsWith('Bearer ')) {
     return {
       user: null,
-      errorResponse: NextResponse.json({ error: 'Unauthorized: Please sign in with Google.' }, { status: 401 }),
+      errorResponse: NextResponse.json({ error: 'Unauthorized: Please sign in.' }, { status: 401 }),
+    };
+  }
+  const bearerToken = authHeader.slice('Bearer '.length).trim();
+  if (!bearerToken) {
+    return {
+      user: null,
+      errorResponse: NextResponse.json({ error: 'Unauthorized: Please sign in.' }, { status: 401 }),
     };
   }
 
-  let profile: AuthenticatedProfile;
-  try {
-    profile = await getOrSyncProfile(decoded);
-  } catch {
-    return {
-      user: null,
-      errorResponse: NextResponse.json({ error: 'Database unavailable while verifying session.' }, { status: 500 }),
+  let profile: AuthenticatedProfile | null = null;
+
+  // 1. Check custom Email/Password session token (SHA-256 hashed in PostgreSQL)
+  const sessionUser = await verifyCmsSessionToken(bearerToken);
+  if (sessionUser) {
+    profile = {
+      id: sessionUser.id,
+      uid: sessionUser.uid,
+      email: sessionUser.email,
+      displayName: sessionUser.displayName,
+      avatarUrl: sessionUser.avatarUrl,
+      role: sessionUser.role,
+      status: sessionUser.status,
     };
+  } else {
+    // 2. Fallback to Firebase Google Sign-In ID token
+    const decoded = await verifyBearerRequest(req);
+    if (!decoded || !decoded.email) {
+      return {
+        user: null,
+        errorResponse: NextResponse.json({ error: 'Unauthorized: Invalid or expired session.' }, { status: 401 }),
+      };
+    }
+    try {
+      profile = await getOrSyncProfile(decoded);
+    } catch {
+      return {
+        user: null,
+        errorResponse: NextResponse.json({ error: 'Database unavailable while verifying session.' }, { status: 500 }),
+      };
+    }
   }
 
   if (profile.status !== 'active') {

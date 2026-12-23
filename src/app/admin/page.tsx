@@ -26,7 +26,7 @@ import {
   X,
 } from 'lucide-react';
 import { Toaster, toast } from 'sonner';
-import { auth, authFetch, logOut, signInWithGoogle } from '@/lib/firebase';
+import { auth, authFetch, getSessionToken, logOut, setSessionToken, signInWithGoogle } from '@/lib/firebase';
 import { Button, Card, Field, Input, Modal, StatusBadge } from '@/components/admin/ui';
 import { OverviewSection } from '@/components/admin/sections/OverviewSection';
 import { PagesSection } from '@/components/admin/sections/PagesSection';
@@ -54,6 +54,7 @@ interface Profile {
   avatarUrl: string | null;
   role: 'super_admin' | 'editor' | 'author';
   status: string;
+  hasPassword?: boolean;
 }
 
 const NAV_ITEMS = [
@@ -87,6 +88,38 @@ export default function AdminDashboardPage() {
   const [unreadMessages, setUnreadMessages] = useState(0);
   const [accountOpen, setAccountOpen] = useState(false);
   const [displayNameDraft, setDisplayNameDraft] = useState('');
+  const [needsSetup, setNeedsSetup] = useState(false);
+  const [emailInput, setEmailInput] = useState('');
+  const [passwordInput, setPasswordInput] = useState('');
+  const [confirmPasswordInput, setConfirmPasswordInput] = useState('');
+  const [submittingCreds, setSubmittingCreds] = useState(false);
+  const [currentPasswordDraft, setCurrentPasswordDraft] = useState('');
+  const [newPasswordDraft, setNewPasswordDraft] = useState('');
+  const [savingPassword, setSavingPassword] = useState(false);
+
+  const loadUnreadCount = useCallback(async () => {
+    try {
+      const ov = await authFetch('/api/cms/overview');
+      if (ov.ok) {
+        const ovData = await ov.json();
+        setUnreadMessages(ovData.stats?.unreadMessages ?? 0);
+      }
+    } catch {
+      // Ignore transient badge load failures
+    }
+  }, []);
+
+  const checkSetupStatus = useCallback(async () => {
+    try {
+      const res = await fetch('/api/auth/setup');
+      if (res.ok) {
+        const data = await res.json();
+        setNeedsSetup(Boolean(data.needsSetup));
+      }
+    } catch {
+      setNeedsSetup(false);
+    }
+  }, []);
 
   const syncProfile = useCallback(async () => {
     try {
@@ -100,36 +133,96 @@ export default function AdminDashboardPage() {
       setAuthError(null);
       setProfile(data.user);
       setDisplayNameDraft(data.user.displayName || '');
-      const ov = await authFetch('/api/cms/overview');
-      if (ov.ok) {
-        const ovData = await ov.json();
-        setUnreadMessages(ovData.stats?.unreadMessages ?? 0);
-      }
+      await loadUnreadCount();
     } catch (err) {
       setAuthError(err instanceof Error ? err.message : 'Unable to connect to CMS.');
     }
-  }, []);
+  }, [loadUnreadCount]);
 
   useEffect(() => {
+    checkSetupStatus();
     const unsub = onAuthStateChanged(auth, async (user) => {
-      if (user) {
+      if (user || getSessionToken()) {
         await syncProfile();
       } else {
         setProfile(null);
-        setAuthError(null);
       }
       setAuthReady(true);
     });
     return () => unsub();
-  }, [syncProfile]);
+  }, [syncProfile, checkSetupStatus]);
+
+  const handlePasswordSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setAuthError(null);
+
+    if (!emailInput.trim() || !passwordInput) {
+      setAuthError('Please enter both your email address and password.');
+      return;
+    }
+
+    if (needsSetup) {
+      if (passwordInput.length < 8) {
+        setAuthError('Password must be at least 8 characters long.');
+        return;
+      }
+      if (passwordInput !== confirmPasswordInput) {
+        setAuthError('Passwords do not match.');
+        return;
+      }
+    }
+
+    setSubmittingCreds(true);
+    try {
+      const endpoint = needsSetup ? '/api/auth/setup' : '/api/auth/login';
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: emailInput.trim(),
+          password: passwordInput,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setAuthError(data.error || 'Authentication failed.');
+        return;
+      }
+      setSessionToken(data.token);
+      setProfile(data.user);
+      setDisplayNameDraft(data.user.displayName || '');
+      setPasswordInput('');
+      setConfirmPasswordInput('');
+      setNeedsSetup(false);
+      toast.success(needsSetup ? 'Admin account created and signed in.' : 'Signed in successfully.');
+      await loadUnreadCount();
+    } catch {
+      setAuthError('Unable to reach the authentication server. Please try again.');
+    } finally {
+      setSubmittingCreds(false);
+    }
+  };
 
   const handleSignIn = async () => {
     setSigningIn(true);
     setAuthError(null);
     try {
+      setSessionToken(null);
       await signInWithGoogle();
     } catch (err) {
-      setAuthError(err instanceof Error ? err.message : 'Sign-in cancelled or failed.');
+      const code = (err as { code?: string })?.code;
+      if (code === 'auth/unauthorized-domain') {
+        const host = typeof window !== 'undefined' ? window.location.hostname : 'this domain';
+        setAuthError(
+          `Google Sign-In is not yet enabled for "${host}". You can sign in right now using Email & Password above, or add "${host}" in Firebase Console → Authentication → Settings → Authorized domains.`
+        );
+      } else if (code === 'auth/popup-closed-by-user') {
+        setAuthError('Google sign-in popup was closed before completing.');
+      } else if (code === 'auth/popup-blocked') {
+        setAuthError('Your browser blocked the Google sign-in popup. Please allow popups or use Email & Password above.');
+      } else {
+        setAuthError(err instanceof Error ? err.message : 'Sign-in cancelled or failed.');
+      }
     } finally {
       setSigningIn(false);
     }
@@ -138,6 +231,7 @@ export default function AdminDashboardPage() {
   const handleSignOut = async () => {
     await logOut();
     setProfile(null);
+    await checkSetupStatus();
     toast.success('Signed out.');
   };
 
@@ -150,10 +244,36 @@ export default function AdminDashboardPage() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Update failed.');
       setProfile(data.user);
-      setAccountOpen(false);
       toast.success('Profile updated.');
     } catch (err) {
       toast.error(err instanceof Error ? err.message : 'Failed to update profile.');
+    }
+  };
+
+  const handleChangePassword = async () => {
+    if (newPasswordDraft.length < 8) {
+      toast.error('New password must be at least 8 characters.');
+      return;
+    }
+    setSavingPassword(true);
+    try {
+      const res = await authFetch('/api/auth/password', {
+        method: 'PATCH',
+        body: JSON.stringify({
+          currentPassword: currentPasswordDraft || undefined,
+          newPassword: newPasswordDraft,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Failed to update password.');
+      setProfile((prev) => (prev ? { ...prev, hasPassword: true } : prev));
+      setCurrentPasswordDraft('');
+      setNewPasswordDraft('');
+      toast.success('Admin password updated.');
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : 'Failed to update password.');
+    } finally {
+      setSavingPassword(false);
     }
   };
 
@@ -182,35 +302,97 @@ export default function AdminDashboardPage() {
     return (
       <div className="min-h-screen bg-[#F8F6F2] flex items-center justify-center p-4">
         <Toaster position="top-right" richColors />
-        <Card className="w-full max-w-md p-8 text-center space-y-5">
-          <img
-            src="/images/logo.png"
-            alt="Spectrum Art Association"
-            className="h-14 w-auto mx-auto object-contain"
-          />
-          <div>
+        <Card className="w-full max-w-md p-8 space-y-5">
+          <div className="text-center space-y-2">
+            <img
+              src="/images/logo.png"
+              alt="Spectrum Art Association"
+              className="h-14 w-auto mx-auto object-contain"
+            />
             <h1 className="text-2xl font-bold text-[#292929] font-heading">
               Spectrum Art Association
             </h1>
-            <p className="text-sm text-stone-500 mt-1">
-              Content Management System & Admin Dashboard
+            <p className="text-sm text-stone-500">
+              {needsSetup
+                ? 'First-Time Admin Account Setup'
+                : 'Content Management System & Admin Dashboard'}
             </p>
           </div>
+
+          {needsSetup && (
+            <div className="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-lg p-3">
+              No admin password has been set yet. Create your Super Admin email and password below to lock and access the dashboard.
+            </div>
+          )}
+
           {authError && (
             <div className="text-xs text-red-700 bg-red-50 border border-red-200 rounded-lg p-3 text-left">
               {authError}
             </div>
           )}
-          <Button className="w-full py-2.5" loading={signingIn} onClick={handleSignIn}>
+
+          <form onSubmit={handlePasswordSubmit} className="space-y-3.5 text-left">
+            <Field label="Admin Email / Username" required>
+              <Input
+                type="email"
+                autoComplete="username"
+                placeholder="you@example.com"
+                value={emailInput}
+                onChange={(e) => setEmailInput(e.target.value)}
+                required
+              />
+            </Field>
+            <Field label={needsSetup ? 'Create Password (min. 8 characters)' : 'Password'} required>
+              <Input
+                type="password"
+                autoComplete={needsSetup ? 'new-password' : 'current-password'}
+                placeholder="••••••••"
+                value={passwordInput}
+                onChange={(e) => setPasswordInput(e.target.value)}
+                required
+              />
+            </Field>
+            {needsSetup && (
+              <Field label="Confirm Password" required>
+                <Input
+                  type="password"
+                  autoComplete="new-password"
+                  placeholder="••••••••"
+                  value={confirmPasswordInput}
+                  onChange={(e) => setConfirmPasswordInput(e.target.value)}
+                  required
+                />
+              </Field>
+            )}
+            <Button type="submit" className="w-full py-2.5" loading={submittingCreds}>
+              {needsSetup ? 'Set Admin Password & Sign In' : 'Sign In'}
+            </Button>
+          </form>
+
+          <div className="relative py-1">
+            <div className="absolute inset-0 flex items-center">
+              <div className="w-full border-t border-stone-200" />
+            </div>
+            <div className="relative flex justify-center text-xs uppercase">
+              <span className="bg-white px-2 text-stone-400">Or</span>
+            </div>
+          </div>
+
+          <Button
+            variant="outline"
+            className="w-full py-2.5"
+            loading={signingIn}
+            onClick={handleSignIn}
+          >
             Sign in with Google
           </Button>
-          <p className="text-xs text-stone-400">
-            Authorized administrators, editors, and authors only. First sign-in initializes the Super Admin account.
-          </p>
-          <a href="/" className="inline-flex items-center gap-1 text-xs text-[#7B302F] hover:underline">
-            Return to public website
-            <ExternalLink className="w-3 h-3" />
-          </a>
+
+          <div className="text-center pt-1">
+            <a href="/" className="inline-flex items-center gap-1 text-xs text-[#7B302F] hover:underline">
+              Return to public website
+              <ExternalLink className="w-3 h-3" />
+            </a>
+          </div>
         </Card>
       </div>
     );
@@ -386,13 +568,13 @@ export default function AdminDashboardPage() {
         footer={
           <>
             <Button variant="outline" onClick={() => setAccountOpen(false)}>
-              Cancel
+              Close
             </Button>
             <Button onClick={handleUpdateAccount}>Save Profile</Button>
           </>
         }
       >
-        <div className="space-y-4">
+        <div className="space-y-5">
           <div className="flex items-center justify-between p-3 rounded-lg bg-[#F8F6F2] border border-stone-200">
             <div>
               <p className="text-xs text-stone-500">Signed in email</p>
@@ -406,6 +588,38 @@ export default function AdminDashboardPage() {
               onChange={(e) => setDisplayNameDraft(e.target.value)}
             />
           </Field>
+
+          <div className="pt-4 border-t border-stone-200 space-y-3">
+            <h4 className="text-sm font-semibold text-[#292929]">
+              {profile.hasPassword ? 'Change Admin Password' : 'Set Admin Password'}
+            </h4>
+            {profile.hasPassword && (
+              <Field label="Current Password">
+                <Input
+                  type="password"
+                  autoComplete="current-password"
+                  value={currentPasswordDraft}
+                  onChange={(e) => setCurrentPasswordDraft(e.target.value)}
+                />
+              </Field>
+            )}
+            <Field label="New Password (min. 8 characters)">
+              <Input
+                type="password"
+                autoComplete="new-password"
+                value={newPasswordDraft}
+                onChange={(e) => setNewPasswordDraft(e.target.value)}
+              />
+            </Field>
+            <Button
+              variant="secondary"
+              size="sm"
+              loading={savingPassword}
+              onClick={handleChangePassword}
+            >
+              {profile.hasPassword ? 'Update Password' : 'Save Password'}
+            </Button>
+          </div>
         </div>
       </Modal>
     </div>

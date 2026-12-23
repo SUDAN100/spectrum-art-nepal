@@ -18,12 +18,28 @@ export const profiles = pgTable('profiles', {
   email: text('email').notNull().unique(),
   displayName: text('display_name').notNull().default(''),
   avatarUrl: text('avatar_url'),
+  passwordHash: text('password_hash'),
   role: text('role').notNull().default('author'), // 'super_admin' | 'editor' | 'author'
   status: text('status').notNull().default('active'), // 'active' | 'disabled'
   lastLoginAt: timestamp('last_login_at'),
   createdAt: timestamp('created_at').defaultNow().notNull(),
   updatedAt: timestamp('updated_at').defaultNow().notNull(),
 });
+
+// 1b. CMS Email/Password Session Tokens (stored as SHA-256 hashes only)
+export const cmsSessions = pgTable(
+  'cms_sessions',
+  {
+    id: serial('id').primaryKey(),
+    tokenHash: text('token_hash').notNull().unique(),
+    userId: integer('user_id')
+      .notNull()
+      .references(() => profiles.id, { onDelete: 'cascade' }),
+    expiresAt: timestamp('expires_at').notNull(),
+    createdAt: timestamp('created_at').defaultNow().notNull(),
+  },
+  (table) => [index('cms_sessions_user_idx').on(table.userId)]
+);
 
 // 2. Website Pages & Block Sections
 export const pages = pgTable('pages', {
