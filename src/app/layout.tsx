@@ -87,12 +87,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${dmSans.variable} ${inter.variable}`}>
-      <head>
+    <html
+      lang="en"
+      className={`${dmSans.variable} ${inter.variable}`}
+      suppressHydrationWarning
+    >
+      <body
+        className="min-h-screen flex flex-col bg-white text-charcoal antialiased selection:bg-primary selection:text-white"
+        suppressHydrationWarning
+      >
         <OrganizationJsonLd />
         <WebSiteJsonLd />
-      </head>
-      <body className="min-h-screen flex flex-col bg-white text-charcoal antialiased selection:bg-primary selection:text-white">
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
