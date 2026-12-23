@@ -51,7 +51,7 @@ export function HeroSection() {
           <div className="lg:col-span-6 space-y-3">
             <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden border border-accent bg-white shadow-card">
               <Image
-                src="/assets/aistudio/WhatsApp_Image_2026-12-22_at_6.21.44_PM__4__aefeceaf.jpeg"
+                src="/images/artworks/heritage-reverberations-of-kathmandu-valley.jpg"
                 alt="Heritage Reverberations of Kathmandu Valley by Durga Bdr. Bhandari — Spectrum Art Association"
                 fill
                 className="object-cover"

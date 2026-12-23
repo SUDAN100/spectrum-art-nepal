@@ -9,7 +9,7 @@ export const artworksData: Artwork[] = [
     category: "Cultural Art",
     medium: "Acrylic on Canvas",
     year: "2026",
-    image: "/assets/aistudio/WhatsApp_Image_2026-12-22_at_6.21.44_PM__4__aefeceaf.jpeg",
+    image: "/images/artworks/heritage-reverberations-of-kathmandu-valley.jpg",
     alt: "Heritage Reverberations of Kathmandu Valley painting by Durga Bdr. Bhandari depicting Bhairav, pagodas, stupas, and Buddha",
     description:
       "A dramatic golden-ochre composition uniting the living icons of Kathmandu Valley—Bhairav, temple lions, tiered pagodas, Swayambhunath-style stupas, the Dharma wheel, lotus, and serene Buddha.",
@@ -23,7 +23,7 @@ export const artworksData: Artwork[] = [
     category: "Cultural Art",
     medium: "Acrylic on Canvas",
     year: "2026",
-    image: "/assets/aistudio/WhatsApp_Image_2026-12-22_at_6.21.44_PM__8__0ec49345.jpeg",
+    image: "/images/artworks/trinity-of-cosmic-harmony.jpg",
     alt: "Trinity of Cosmic Harmony painting by Kishor Kanaujiya portraying Brahma, Buddha with a solar system halo, and Shiva",
     description:
       "Three sacred presences—Brahma unveiling the Om scroll, blue Buddha cradling a conch beneath a cosmic orbit, and Shiva with trident and serpent—united in spiritual equilibrium.",
@@ -37,7 +37,7 @@ export const artworksData: Artwork[] = [
     category: "Contemporary Art",
     medium: "Mixed Media & Acrylic on Canvas",
     year: "2083 B.S. (2026)",
-    image: "/assets/aistudio/WhatsApp_Image_2026-12-22_at_6.21.44_PM_c649d23a.jpeg",
+    image: "/images/artworks/circle-of-existence.jpg",
     alt: "Circle of Existence mixed-media painting by Ramkrishna Thapa with a luminous center and concentric symbols of life",
     description:
       "A contemplative cosmic mandala radiating from a stark white center, encircled by delicate line drawings linking nature, music, devotion, heritage, and contemporary life across shifting earth and sky tones.",
@@ -51,7 +51,7 @@ export const artworksData: Artwork[] = [
     category: "Cultural Art",
     medium: "Acrylic on Canvas",
     year: "2026",
-    image: "/assets/aistudio/WhatsApp_Image_2026-12-22_at_6.21.44_PM__3__adfa05c4.jpeg",
+    image: "/images/artworks/rhythms-of-the-sunburst.jpg",
     alt: "Rhythms of the Sunburst indigenous geometric painting by Bishnu Chaudhari celebrating dance and music",
     description:
       "Inspired by indigenous Tharu visual heritage, geometric dancers and a dhol drummer move before a glowing concentric sunburst framed by rhythmic terracotta friezes.",
@@ -67,7 +67,7 @@ export const artworksData: Artwork[] = [
     category: "Cultural Art",
     medium: "Natural Pigment & Ink on Paper",
     year: "2026",
-    image: "/assets/aistudio/WhatsApp_Image_2026-12-22_at_6.21.44_PM__10__67707569.jpeg",
+    image: "/images/artworks/sacred-lotus-and-deities-mithila.jpg",
     alt: "Traditional Mithila folk painting featuring a central lotus wheel flanked by Radha-Krishna and Shiva on Nandi",
     description:
       "A joyful Mithila composition centered around an ornate lotus-and-serpent mandala, flanked by Radha and Krishna beneath flowering trees, Shiva riding Nandi, solar and lunar guardians, and ceremonial offerings.",
@@ -81,7 +81,7 @@ export const artworksData: Artwork[] = [
     category: "Cultural Art",
     medium: "Acrylic & Textured Wash on Canvas",
     year: "2026",
-    image: "/assets/aistudio/WhatsApp_Image_2026-12-22_at_6.21.44_PM__12__f04c5637.jpeg",
+    image: "/images/artworks/melodies-of-ganesha.jpg",
     alt: "Painting of Lord Ganesha playing a bowed string instrument in front of an ornate carved mandala",
     description:
       "Lord Ganesha depicted as a serene musician drawing a bow across a traditional string instrument, framed by an intricately patterned geometric lotus mandala and radiant mineral-toned splatters.",
@@ -97,7 +97,7 @@ export const artworksData: Artwork[] = [
     category: "Paintings",
     medium: "Acrylic on Canvas",
     year: "2025",
-    image: "/assets/aistudio/WhatsApp_Image_2026-12-22_at_6.21.44_PM__11__e080ba41.jpeg",
+    image: "/images/artworks/prayer-flags-himalayan-shrine.jpg",
     alt: "Himalayan landscape painting showing snow peaks, autumn trees, prayer flags, a lakeside shrine, and mountain reflections",
     description:
       "Vibrant autumn foliage and colorful prayer flags sweep across still alpine waters toward a whitewashed Himalayan shrine beneath soaring sunlit snow peaks.",
@@ -111,7 +111,7 @@ export const artworksData: Artwork[] = [
     category: "Paintings",
     medium: "Acrylic on Canvas",
     year: "2026",
-    image: "/assets/aistudio/WhatsApp_Image_2026-12-22_at_6.21.45_PM_efdc817e.jpeg",
+    image: "/images/artworks/first-lesson.jpg",
     alt: "Faceted painting of a Nepali mother in a dark red-bordered sari reading a blue book with her young child",
     description:
       "Rendered in warm faceted brushstrokes, a Nepali mother shares a quiet moment of discovery reading with her child seated beside her on a carved wooden bench.",
@@ -125,7 +125,7 @@ export const artworksData: Artwork[] = [
     category: "Paintings",
     medium: "Acrylic & Textured Media on Canvas",
     year: "2026",
-    image: "/assets/aistudio/WhatsApp_Image_2026-12-22_at_6.21.44_PM__5__83e89ee7.jpeg",
+    image: "/images/artworks/timeless-brick-and-smile.jpg",
     alt: "Brick-textured portrait of a smiling elderly Himalayan woman resting her cheek on her hand",
     description:
       "A deeply expressive portrait of a smiling Himalayan elder whose face, traditional cap, and shawl merge seamlessly into the weathered brickwork of the Kathmandu Valley.",
@@ -139,7 +139,7 @@ export const artworksData: Artwork[] = [
     category: "Paintings",
     medium: "Acrylic Diptych on Canvas",
     year: "2026",
-    image: "/assets/aistudio/WhatsApp_Image_2026-12-22_at_6.21.44_PM__7__ee17f7ad.jpeg",
+    image: "/images/artworks/rhythm-of-the-madal-and-gallop.jpg",
     alt: "Expressive two-panel painting depicting madal drummers, white doves, and dynamic horseback riders",
     description:
       "An exuberant two-panel expressionist work pulsing with movement—traditional madal drummers and soaring doves give way to riders and galloping horses in bold magenta, turquoise, and ochre.",
@@ -155,7 +155,7 @@ export const artworksData: Artwork[] = [
     category: "Contemporary Art",
     medium: "Acrylic on Framed Canvas",
     year: "2026",
-    image: "/assets/aistudio/WhatsApp_Image_2026-12-22_at_6.21.44_PM__13__6293d83a.jpeg",
+    image: "/images/artworks/stepping-beyond-the-frame.jpg",
     alt: "Surreal painting of a hiker stepping out of a wooden frame into lush green mountain hills leaving the city behind",
     description:
       "A playful trompe-l'oeil reflection on longing and freedom: a trekker steps across a painted inner frame, leaving pale urban silhouettes behind for misty green hills and wildflowers.",
@@ -169,7 +169,7 @@ export const artworksData: Artwork[] = [
     category: "Contemporary Art",
     medium: "Acrylic on Canvas",
     year: "2026",
-    image: "/assets/aistudio/WhatsApp_Image_2026-12-22_at_6.21.44_PM__9__2f6e0067.jpeg",
+    image: "/images/artworks/cosmic-lotus-of-unity.jpg",
     alt: "Cosmic painting of a lotus rising from blue waves with interfaith symbols beneath arcing planetary orbits",
     description:
       "A luminous lotus blooms from curling turquoise waves bearing symbols of diverse world faiths, crowned by ascending planetary arcs across a deep star-filled sky.",
@@ -183,7 +183,7 @@ export const artworksData: Artwork[] = [
     category: "Contemporary Art",
     medium: "Heavy-Body Acrylic & Impasto on Canvas",
     year: "2026",
-    image: "/assets/aistudio/WhatsApp_Image_2026-12-22_at_6.21.44_PM__6__80be1747.jpeg",
+    image: "/images/artworks/embrace-of-roots.jpg",
     alt: "Surreal twisting green and ochre tree trunk embracing hidden human figures against a stark white background",
     description:
       "Sculptural roots and emerald-tinted boughs twist around intimate hidden silhouettes against crisp white silence, exploring memory, kinship, and organic resilience.",
@@ -197,7 +197,7 @@ export const artworksData: Artwork[] = [
     category: "Contemporary Art",
     medium: "Acrylic on Circular Canvas (Tondo)",
     year: "2026",
-    image: "/assets/aistudio/WhatsApp_Image_2026-12-22_at_6.21.44_PM__1__6bfe14f1.jpeg",
+    image: "/images/artworks/vessel-and-the-himalayan-ram.jpg",
     alt: "Circular tondo painting of an elder holding a dark clay vessel before a horned Himalayan ram and kneeling archers",
     description:
       "Composed on a circular canvas patterned with delicate lavender arcs, an elder cradles a glazed clay vessel before a monumental horned ram and traditional highland archers.",
@@ -213,7 +213,7 @@ export const artworksData: Artwork[] = [
     category: "Sculptures",
     medium: "Mixed Media Relief & Acrylic Pour on Canvas",
     year: "2026",
-    image: "/assets/aistudio/WhatsApp_Image_2026-12-22_at_6.21.44_PM__2__a22d3fda.jpeg",
+    image: "/images/artworks/serenity-in-relief.jpg",
     alt: "Textured orange and ivory mixed-media relief painting featuring a sculpted golden Buddha head",
     description:
       "A sculpted golden Buddha head emerges in bas-relief from tranquil light beside sweeping rivers of burnt-orange, terracotta, ivory, and cobalt textured pigment.",

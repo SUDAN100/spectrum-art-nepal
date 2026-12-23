@@ -40,8 +40,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 1.0,
       images: uniqueImages([
-        "/assets/aistudio/WhatsApp_Image_2026-12-22_at_6.21.44_PM__4__aefeceaf.jpeg",
-        "/assets/aistudio/WhatsApp_Image_2026-12-22_at_6.21.44_PM__5__83e89ee7.jpeg",
+        "/images/artworks/heritage-reverberations-of-kathmandu-valley.jpg",
+        "/images/artworks/timeless-brick-and-smile.jpg",
         ...publishedArtworks.filter((a) => a.featured).map((a) => a.image),
       ]),
     },

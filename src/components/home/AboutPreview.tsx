@@ -12,7 +12,7 @@ export function AboutPreview() {
           <div className="lg:col-span-5 order-2 lg:order-1">
             <div className="relative aspect-[4/5] rounded-2xl overflow-hidden border border-accent bg-secondary">
               <Image
-                src="/assets/aistudio/WhatsApp_Image_2026-12-22_at_6.21.44_PM__5__83e89ee7.jpeg"
+                src="/images/artworks/timeless-brick-and-smile.jpg"
                 alt="Timeless Brick & Smile — original Nepali painting from Spectrum Art Association"
                 fill
                 loading="lazy"
