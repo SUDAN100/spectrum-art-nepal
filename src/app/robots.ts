@@ -1,14 +1,17 @@
 import { MetadataRoute } from "next";
-import { siteMetadata } from "@/data/siteMetadata";
+import { getPublicSiteConfig } from "@/lib/cms-data";
 
-export default function robots(): MetadataRoute.Robots {
-  const baseUrl = siteMetadata.siteUrl.replace(/\/+$/, "");
+export const dynamic = "force-dynamic";
+
+export default async function robots(): Promise<MetadataRoute.Robots> {
+  const siteConfig = await getPublicSiteConfig();
+  const baseUrl = siteConfig.siteUrl.replace(/\/+$/, "");
 
   return {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/api/"],
+      disallow: ["/api/", "/admin"],
     },
     host: baseUrl,
     sitemap: `${baseUrl}/sitemap.xml`,

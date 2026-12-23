@@ -1,25 +1,28 @@
 import { MetadataRoute } from "next";
-import { siteMetadata } from "@/data/siteMetadata";
-import { artistsData } from "@/data/artists";
-import { artworksData } from "@/data/artworks";
-import { activitiesData } from "@/data/activities";
-import { executiveCommittee, advisors } from "@/data/committee";
-import { newsArticles } from "@/data/news";
+import {
+  getAllSeoMetadata,
+  getPublicArticles,
+  getPublicArtists,
+  getPublicBoardMembers,
+  getPublicEvents,
+  getPublicPaintings,
+  getPublicSiteConfig,
+} from "@/lib/cms-data";
 
-const baseUrl = siteMetadata.siteUrl.replace(/\/+$/, "");
+export const dynamic = "force-dynamic";
 
-function toAbsoluteUrl(path: string): string {
+function toAbsoluteUrl(baseUrl: string, path: string): string {
   if (/^https?:\/\//i.test(path)) return path;
   return `${baseUrl}${path.startsWith("/") ? "" : "/"}${path}`;
 }
 
-function uniqueImages(paths: (string | undefined)[]): string[] {
+function uniqueImages(baseUrl: string, paths: (string | undefined)[]): string[] {
   const seen = new Set<string>();
   const result: string[] = [];
   for (const raw of paths) {
     const trimmed = raw?.trim();
     if (!trimmed) continue;
-    const abs = toAbsoluteUrl(trimmed);
+    const abs = toAbsoluteUrl(baseUrl, trimmed);
     if (!seen.has(abs)) {
       seen.add(abs);
       result.push(abs);
@@ -28,105 +31,130 @@ function uniqueImages(paths: (string | undefined)[]): string[] {
   return result;
 }
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const [siteConfig, artists, paintings, events, board, articles, seoRows] = await Promise.all([
+    getPublicSiteConfig(),
+    getPublicArtists(),
+    getPublicPaintings(),
+    getPublicEvents(),
+    getPublicBoardMembers(),
+    getPublicArticles(),
+    getAllSeoMetadata(),
+  ]);
 
-  const publishedArtworks = artworksData.filter((a) => a.published !== false);
+  const baseUrl = siteConfig.siteUrl.replace(/\/+$/, "");
+  const lastModified = new Date();
+  const noIndexSet = new Set(
+    seoRows.filter((r) => r.robotsIndex === false).map((r) => `${r.entityType}:${r.entityKey}`)
+  );
 
   const staticRoutes: MetadataRoute.Sitemap = [
     {
+      entityKey: "home",
       url: `${baseUrl}/`,
-      lastModified,
-      changeFrequency: "weekly",
+      changeFrequency: "weekly" as const,
       priority: 1.0,
-      images: uniqueImages([
+      images: uniqueImages(baseUrl, [
         "/images/artworks/heritage-reverberations-of-kathmandu-valley.jpg",
         "/images/artworks/timeless-brick-and-smile.jpg",
-        ...publishedArtworks.filter((a) => a.featured).map((a) => a.image),
+        ...paintings.filter((a) => a.featured).map((a) => a.image),
       ]),
     },
     {
+      entityKey: "about",
       url: `${baseUrl}/about`,
-      lastModified,
-      changeFrequency: "monthly",
+      changeFrequency: "monthly" as const,
       priority: 0.9,
-      images: uniqueImages(["/images/about/spectrum-association-gathering.jpg"]),
+      images: uniqueImages(baseUrl, ["/images/about/spectrum-association-gathering.jpg"]),
     },
     {
+      entityKey: "committee",
       url: `${baseUrl}/committee`,
-      lastModified,
-      changeFrequency: "monthly",
+      changeFrequency: "monthly" as const,
       priority: 0.8,
-      images: uniqueImages([
-        ...executiveCommittee.map((m) => m.image),
-        ...advisors.map((a) => a.image),
+      images: uniqueImages(baseUrl, [
+        ...board.executive.map((m) => m.image),
+        ...board.advisors.map((a) => a.image),
       ]),
     },
     {
+      entityKey: "gallery",
       url: `${baseUrl}/gallery`,
-      lastModified,
-      changeFrequency: "weekly",
+      changeFrequency: "weekly" as const,
       priority: 0.95,
-      images: uniqueImages(publishedArtworks.map((a) => a.image)),
+      images: uniqueImages(baseUrl, paintings.map((a) => a.image)),
     },
     {
+      entityKey: "events",
       url: `${baseUrl}/activities`,
-      lastModified,
-      changeFrequency: "weekly",
+      changeFrequency: "weekly" as const,
       priority: 0.85,
       images: uniqueImages(
-        activitiesData.flatMap((act) => [
-          act.featuredImage,
-          ...(act.additionalPhotos ?? []),
-        ])
+        baseUrl,
+        events.flatMap((act) => [act.featuredImage, ...(act.additionalPhotos ?? [])])
       ),
     },
     {
+      entityKey: "artists",
       url: `${baseUrl}/artists`,
-      lastModified,
-      changeFrequency: "weekly",
+      changeFrequency: "weekly" as const,
       priority: 0.85,
-      images: uniqueImages(artistsData.map((a) => a.image)),
+      images: uniqueImages(baseUrl, artists.map((a) => a.image)),
     },
     {
+      entityKey: "news",
       url: `${baseUrl}/news`,
-      lastModified,
-      changeFrequency: "weekly",
+      changeFrequency: "weekly" as const,
       priority: 0.8,
-      images: uniqueImages([
-        ...activitiesData.map((act) => act.featuredImage),
-        ...newsArticles.map((article) => article.featuredImage),
+      images: uniqueImages(baseUrl, [
+        ...events.map((act) => act.featuredImage),
+        ...articles.map((article) => article.featuredImage),
       ]),
     },
     {
+      entityKey: "contact",
       url: `${baseUrl}/contact`,
-      lastModified,
-      changeFrequency: "monthly",
+      changeFrequency: "monthly" as const,
       priority: 0.7,
     },
-  ];
+  ]
+    .filter((r) => !noIndexSet.has(`page:${r.entityKey}`))
+    .map(({ entityKey: _key, ...rest }) => ({ ...rest, lastModified }));
 
-  const artistRoutes: MetadataRoute.Sitemap = artistsData.map((artist) => {
-    const artistArtworks = publishedArtworks
-      .filter((art) => art.artistName.toLowerCase() === artist.name.toLowerCase())
-      .map((art) => art.image);
+  const artistRoutes: MetadataRoute.Sitemap = artists
+    .filter((artist) => !noIndexSet.has(`artist:${artist.slug}`))
+    .map((artist) => {
+      const artistArtworks = paintings
+        .filter((art) => art.artistName.toLowerCase() === artist.name.toLowerCase())
+        .map((art) => art.image);
+      return {
+        url: `${baseUrl}/artists/${artist.slug}`,
+        lastModified,
+        changeFrequency: "monthly",
+        priority: 0.75,
+        images: uniqueImages(baseUrl, [artist.image, ...artistArtworks]),
+      };
+    });
 
-    return {
-      url: `${baseUrl}/artists/${artist.slug}`,
+  const paintingRoutes: MetadataRoute.Sitemap = paintings
+    .filter((p) => p.slug && !noIndexSet.has(`painting:${p.slug}`))
+    .map((p) => ({
+      url: `${baseUrl}/gallery/${p.slug}`,
       lastModified,
       changeFrequency: "monthly",
       priority: 0.75,
-      images: uniqueImages([artist.image, ...artistArtworks]),
-    };
-  });
+      images: uniqueImages(baseUrl, [p.image]),
+    }));
 
-  const newsRoutes: MetadataRoute.Sitemap = newsArticles.map((article) => ({
-    url: `${baseUrl}/news/${article.slug}`,
-    lastModified,
-    changeFrequency: "monthly",
-    priority: 0.75,
-    images: uniqueImages([article.featuredImage]),
-  }));
+  const newsRoutes: MetadataRoute.Sitemap = articles
+    .filter((article) => !noIndexSet.has(`article:${article.slug}`))
+    .map((article) => ({
+      url: `${baseUrl}/news/${article.slug}`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.75,
+      images: uniqueImages(baseUrl, [article.featuredImage]),
+    }));
 
-  return [...staticRoutes, ...artistRoutes, ...newsRoutes];
+  return [...staticRoutes, ...artistRoutes, ...paintingRoutes, ...newsRoutes];
 }

@@ -5,13 +5,26 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X, Phone, Mail } from "lucide-react";
 import { Logo } from "./Logo";
-import { navItems } from "@/data/siteMetadata";
+import { navItems as defaultNavItems } from "@/data/siteMetadata";
 import { organizationInfo } from "@/data/organization";
+import type { NavItem } from "@/types";
+import type { SiteConfig } from "@/lib/cms-data";
 
-export function Navbar() {
+export function Navbar({
+  items,
+  siteConfig,
+}: {
+  items?: NavItem[];
+  siteConfig?: SiteConfig;
+}) {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const pathname = usePathname();
+  const activeNavItems = items && items.length > 0 ? items : defaultNavItems;
+  const phones = siteConfig?.phones ?? organizationInfo.contact.phones;
+  const email = siteConfig?.email ?? organizationInfo.contact.emailPlaceholder;
+  const orgName = siteConfig?.organizationName ?? organizationInfo.name;
+  const regNo = siteConfig?.registrationNumber ?? organizationInfo.registrationNumber;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -82,7 +95,7 @@ export function Navbar() {
 
             {/* Desktop Navigation Links (Unchanged - 7 items centered vertically in one horizontal row) */}
             <nav className="hidden lg:flex items-center space-x-7 xl:space-x-8" aria-label="Main Navigation">
-              {navItems.map((item) => {
+              {activeNavItems.map((item) => {
                 const isActive = checkIsActive(item.href);
                 return (
                   <Link
@@ -158,7 +171,7 @@ export function Navbar() {
         <div className="flex-1 flex flex-col justify-between max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 w-full">
           {/* Vertical Navigation Links */}
           <nav className="flex flex-col space-y-2" aria-label="Mobile Navigation Links">
-            {navItems.map((item) => {
+            {activeNavItems.map((item) => {
               const isActive = checkIsActive(item.href);
               return (
                 <Link
@@ -197,7 +210,7 @@ export function Navbar() {
             {/* Official Contact Details */}
             <div className="mt-5 flex flex-col items-center gap-2 text-xs text-charcoal-muted">
               <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
-                {organizationInfo.contact.phones.map((num) => (
+                {phones.map((num) => (
                   <a
                     key={num}
                     href={`tel:+977${num.replace(/[^0-9]/g, "")}`}
@@ -210,19 +223,19 @@ export function Navbar() {
                 ))}
               </div>
               <a
-                href={`mailto:${organizationInfo.contact.emailPlaceholder}`}
+                href={`mailto:${email}`}
                 onClick={() => setIsOpen(false)}
                 className="inline-flex items-center gap-1.5 hover:text-primary transition-colors break-all"
               >
                 <Mail className="w-3.5 h-3.5 text-primary shrink-0" />
-                <span>{organizationInfo.contact.emailPlaceholder}</span>
+                <span>{email}</span>
               </a>
             </div>
 
             {/* Organization Tagline & Legal Registration */}
             <div className="text-center mt-4 space-y-1">
               <p className="text-xs text-charcoal-muted font-medium">
-                {organizationInfo.name} • Regd. No. {organizationInfo.registrationNumber}
+                {orgName} • Regd. No. {regNo}
               </p>
             </div>
           </div>

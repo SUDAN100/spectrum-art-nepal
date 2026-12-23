@@ -3,19 +3,30 @@ import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { CommitteeProfileCard } from "@/components/committee/CommitteeProfileCard";
-import { executiveCommittee, advisors } from "@/data/committee";
-import { organizationInfo } from "@/data/organization";
+import { getPublicBoardMembers, getPublicSiteConfig, getSeoForEntity } from "@/lib/cms-data";
 
-export const metadata: Metadata = {
-  title: "Board Member & Advisors | Spectrum Art Association",
-  description:
-    "Meet the Board Members and Advisory Council guiding Spectrum Art Association in Kathmandu, Nepal.",
-  alternates: {
-    canonical: "/committee",
-  },
-};
+export const dynamic = "force-dynamic";
 
-export default function CommitteePage() {
+export async function generateMetadata(): Promise<Metadata> {
+  const seo = await getSeoForEntity("page", "committee");
+  return {
+    title: seo?.seoTitle || "Board Member & Advisors | Spectrum Art Association",
+    description:
+      seo?.metaDescription ||
+      "Meet the Board Members and Advisory Council guiding Spectrum Art Association in Kathmandu, Nepal.",
+    alternates: { canonical: seo?.canonicalUrl || "/committee" },
+    robots: seo
+      ? { index: seo.robotsIndex, follow: seo.robotsFollow }
+      : undefined,
+  };
+}
+
+export default async function CommitteePage() {
+  const [{ executive, advisors }, siteConfig] = await Promise.all([
+    getPublicBoardMembers(),
+    getPublicSiteConfig(),
+  ]);
+
   return (
     <div className="bg-white">
       <PageHeader
@@ -33,7 +44,7 @@ export default function CommitteePage() {
           <SectionHeader title="Board Member" />
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-8">
-            {executiveCommittee.map((member) => (
+            {executive.map((member) => (
               <CommitteeProfileCard key={member.id} member={member} />
             ))}
           </div>
@@ -70,7 +81,7 @@ export default function CommitteePage() {
             Official Record
           </p>
           <p className="text-sm text-charcoal-muted font-sans">
-            {organizationInfo.registration}. Established in {organizationInfo.establishedBS} ({organizationInfo.establishedAD}).
+            {siteConfig.registration}. Established in {siteConfig.establishedBS} ({siteConfig.establishedAD}).
           </p>
         </div>
       </section>

@@ -15,54 +15,59 @@ import {
 } from "lucide-react";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { BreadcrumbJsonLd, PersonJsonLd } from "@/components/seo/JsonLd";
-import { artistsData, getArtistBySlug } from "@/data/artists";
-import { artworksData } from "@/data/artworks";
-import { siteMetadata } from "@/data/siteMetadata";
+import {
+  getPublicArtistBySlug,
+  getPublicPaintings,
+  getPublicSiteConfig,
+  getSeoForEntity,
+} from "@/lib/cms-data";
+
+export const dynamic = "force-dynamic";
 
 interface ArtistPageProps {
   params: Promise<{ slug: string }>;
 }
 
-export async function generateStaticParams() {
-  return artistsData.map((artist) => ({
-    slug: artist.slug,
-  }));
-}
-
-export async function generateMetadata({
-  params,
-}: ArtistPageProps): Promise<Metadata> {
+export async function generateMetadata({ params }: ArtistPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const artist = getArtistBySlug(slug);
+  const [artist, seo] = await Promise.all([
+    getPublicArtistBySlug(slug),
+    getSeoForEntity("artist", slug),
+  ]);
 
   if (!artist) {
     return { title: "Artist Not Found" };
   }
 
   return {
-    title: `${artist.name} (${artist.discipline}) | Spectrum Art Association`,
-    description: artist.bio.slice(0, 160),
-    alternates: {
-      canonical: `/artists/${artist.slug}`,
-    },
+    title: seo?.seoTitle || `${artist.name} (${artist.discipline}) | Spectrum Art Association`,
+    description: seo?.metaDescription || artist.bio.slice(0, 160),
+    alternates: { canonical: seo?.canonicalUrl || `/artists/${artist.slug}` },
+    robots: seo ? { index: seo.robotsIndex, follow: seo.robotsFollow } : undefined,
     openGraph: {
-      title: `${artist.name} — Nepali Artist | Spectrum Art Association`,
-      description: artist.bio,
-      images: [{ url: artist.image }],
+      title: seo?.ogTitle || `${artist.name} — Nepali Artist | Spectrum Art Association`,
+      description: seo?.ogDescription || artist.bio,
+      images: [{ url: seo?.ogImage || artist.image }],
     },
   };
 }
 
 export default async function ArtistDetailPage({ params }: ArtistPageProps) {
   const { slug } = await params;
-  const artist = getArtistBySlug(slug);
+  const [artist, allPaintings, siteConfig] = await Promise.all([
+    getPublicArtistBySlug(slug),
+    getPublicPaintings(),
+    getPublicSiteConfig(),
+  ]);
 
   if (!artist) {
     notFound();
   }
 
-  const relatedArtworks = artworksData.filter(
-    (a) => a.artistName.toLowerCase() === artist.name.toLowerCase()
+  const relatedArtworks = allPaintings.filter(
+    (a) =>
+      (a.artistId && String(a.artistId) === String(artist.id)) ||
+      a.artistName.toLowerCase() === artist.name.toLowerCase()
   );
 
   return (
@@ -79,7 +84,7 @@ export default async function ArtistDetailPage({ params }: ArtistPageProps) {
         jobTitle={artist.discipline}
         description={artist.bio}
         image={artist.image}
-        url={`${siteMetadata.siteUrl}/artists/${artist.slug}`}
+        url={`${siteConfig.siteUrl}/artists/${artist.slug}`}
       />
 
       <section className="bg-secondary border-b border-accent py-8 sm:py-10">
@@ -104,7 +109,6 @@ export default async function ArtistDetailPage({ params }: ArtistPageProps) {
       <section className="py-12 sm:py-16 lg:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-            {/* Portrait Column */}
             <div className="lg:col-span-4 space-y-5">
               <div className="relative aspect-[4/5] rounded-2xl overflow-hidden border border-accent bg-secondary">
                 <Image
@@ -166,9 +170,7 @@ export default async function ArtistDetailPage({ params }: ArtistPageProps) {
                 )}
 
                 <Link
-                  href={`/contact?intent=artist_inquiry&artist=${encodeURIComponent(
-                    artist.name
-                  )}`}
+                  href={`/contact?intent=artist_inquiry&artist=${encodeURIComponent(artist.name)}`}
                   className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-primary text-white text-xs font-semibold hover:bg-primary-hover transition-colors"
                 >
                   <span>Inquire About Artwork</span>
@@ -177,15 +179,12 @@ export default async function ArtistDetailPage({ params }: ArtistPageProps) {
               </div>
             </div>
 
-            {/* Biography & Works Column */}
             <div className="lg:col-span-8 space-y-10">
               <div className="space-y-3 border-b border-accent pb-6">
                 <h1 className="text-3xl sm:text-5xl font-heading font-semibold text-charcoal tracking-tight">
                   {artist.name}
                 </h1>
-                <p className="text-base font-medium text-primary">
-                  {artist.discipline}
-                </p>
+                <p className="text-base font-medium text-primary">{artist.discipline}</p>
               </div>
 
               <div className="space-y-3">
@@ -209,9 +208,7 @@ export default async function ArtistDetailPage({ params }: ArtistPageProps) {
                         className="p-4 rounded-xl bg-secondary border border-accent flex items-center gap-3"
                       >
                         <CheckCircle2 className="w-4 h-4 text-primary shrink-0" />
-                        <span className="text-sm font-medium text-charcoal">
-                          {work}
-                        </span>
+                        <span className="text-sm font-medium text-charcoal">{work}</span>
                       </div>
                     ))}
                   </div>
@@ -227,7 +224,7 @@ export default async function ArtistDetailPage({ params }: ArtistPageProps) {
                     {relatedArtworks.map((art) => (
                       <Link
                         key={art.id}
-                        href="/gallery"
+                        href={art.slug ? `/gallery/${art.slug}` : "/gallery"}
                         className="group rounded-2xl overflow-hidden border border-accent bg-secondary hover:border-primary/40 transition-colors"
                       >
                         <div className="relative aspect-[4/3] overflow-hidden bg-white">

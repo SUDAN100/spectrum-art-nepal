@@ -3,9 +3,19 @@ import Link from "next/link";
 import { Mail, Phone, MapPin, Instagram, Facebook, Youtube, ArrowUpRight } from "lucide-react";
 import { Logo } from "./Logo";
 import { organizationInfo } from "@/data/organization";
+import type { SiteConfig } from "@/lib/cms-data";
 
-export function Footer() {
+export function Footer({ siteConfig }: { siteConfig?: SiteConfig }) {
   const currentYear = new Date().getFullYear();
+  const orgName = siteConfig?.organizationName ?? organizationInfo.name;
+  const registration = siteConfig?.registration ?? organizationInfo.registration;
+  const regNo = siteConfig?.registrationNumber ?? organizationInfo.registrationNumber;
+  const address = siteConfig?.address ?? organizationInfo.contact.addressPlaceholder;
+  const email = siteConfig?.email ?? organizationInfo.contact.emailPlaceholder;
+  const phones = siteConfig?.phones ?? organizationInfo.contact.phones;
+  const social = siteConfig?.socialLinks ?? organizationInfo.contact.socialLinks;
+  const estBS = siteConfig?.establishedBS ?? organizationInfo.establishedBS;
+  const estAD = siteConfig?.establishedAD ?? organizationInfo.establishedAD;
 
   return (
     <footer className="bg-[#1C1818] text-[#EAE6DF] border-t border-[#332D2D] relative overflow-hidden">
@@ -26,14 +36,14 @@ export function Footer() {
             <div className="pt-2">
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-primary/20 border border-primary/40 text-xs text-accent">
                 <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
-                <span>{organizationInfo.registration}</span>
+                <span>{registration}</span>
               </div>
             </div>
             
             {/* Social Icons */}
             <div className="pt-2 flex items-center space-x-3">
               <a
-                href={organizationInfo.contact.socialLinks.facebook}
+                href={social.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-10 h-10 rounded-full bg-[#2A2424] hover:bg-primary text-[#EAE6DF] hover:text-white flex items-center justify-center transition-all duration-300 border border-[#3D3434]"
@@ -42,7 +52,7 @@ export function Footer() {
                 <Facebook className="w-4 h-4" />
               </a>
               <a
-                href={organizationInfo.contact.socialLinks.instagram}
+                href={social.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-10 h-10 rounded-full bg-[#2A2424] hover:bg-primary text-[#EAE6DF] hover:text-white flex items-center justify-center transition-all duration-300 border border-[#3D3434]"
@@ -51,7 +61,7 @@ export function Footer() {
                 <Instagram className="w-4 h-4" />
               </a>
               <a
-                href={organizationInfo.contact.socialLinks.youtube}
+                href={social.youtube}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-10 h-10 rounded-full bg-[#2A2424] hover:bg-primary text-[#EAE6DF] hover:text-white flex items-center justify-center transition-all duration-300 border border-[#3D3434]"
@@ -134,21 +144,21 @@ export function Footer() {
             <ul className="space-y-3 text-xs leading-relaxed font-sans text-[#BFB7AC]">
               <li className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                <span>{organizationInfo.contact.addressPlaceholder}</span>
+                <span>{address}</span>
               </li>
               <li className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-primary shrink-0" />
                 <a
-                  href={`mailto:${organizationInfo.contact.emailPlaceholder}`}
+                  href={`mailto:${email}`}
                   className="hover:text-white transition-colors"
                 >
-                  {organizationInfo.contact.emailPlaceholder}
+                  {email}
                 </a>
               </li>
               <li className="flex items-start gap-2.5">
                 <Phone className="w-4 h-4 text-primary shrink-0 mt-0.5" />
                 <div className="space-y-0.5">
-                  {organizationInfo.contact.phones.map((num) => (
+                  {phones.map((num) => (
                     <a
                       key={num}
                       href={`tel:+977${num.replace(/[^0-9]/g, "")}`}
@@ -162,7 +172,7 @@ export function Footer() {
             </ul>
 
             <p className="text-xs text-[#BFB7AC] font-sans">
-              Registration No. {organizationInfo.registrationNumber}
+              Registration No. {regNo}
             </p>
 
             <div className="pt-2">
@@ -180,10 +190,10 @@ export function Footer() {
         {/* Bottom Bar: Copyright & Cultural Note */}
         <div className="mt-14 pt-8 border-t border-[#332D2D] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#8F877C] font-sans">
           <p>
-            © {currentYear} {organizationInfo.name}. All rights reserved.
+            © {currentYear} {orgName}. All rights reserved.
           </p>
           <p className="text-center sm:text-right">
-            Established in {organizationInfo.establishedBS} ({organizationInfo.establishedAD}) • Kathmandu, Nepal
+            Established in {estBS} ({estAD}) • Kathmandu, Nepal
           </p>
         </div>
       </div>

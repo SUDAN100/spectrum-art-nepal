@@ -3,69 +3,73 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { Calendar, Clock, ArrowLeft, Tag, Share2 } from "lucide-react";
+import { Calendar, Clock, ArrowLeft, Tag } from "lucide-react";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { ArticleJsonLd } from "@/components/seo/JsonLd";
-import { newsArticles, getNewsBySlug } from "@/data/news";
-import { siteMetadata } from "@/data/siteMetadata";
+import {
+  getPublicArticleBySlug,
+  getPublicSiteConfig,
+  getSeoForEntity,
+} from "@/lib/cms-data";
+import { sanitizeHtml } from "@/lib/sanitize";
+
+export const dynamic = "force-dynamic";
 
 interface NewsPageProps {
   params: Promise<{ slug: string }>;
 }
 
-export async function generateStaticParams() {
-  return newsArticles.map((article) => ({
-    slug: article.slug,
-  }));
-}
-
 export async function generateMetadata({ params }: NewsPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const article = getNewsBySlug(slug);
+  const [article, seo] = await Promise.all([
+    getPublicArticleBySlug(slug),
+    getSeoForEntity("article", slug),
+  ]);
 
   if (!article) {
-    return {
-      title: "Article Not Found",
-    };
+    return { title: "Article Not Found" };
   }
 
   return {
-    title: `${article.title} | Spectrum Art Association`,
-    description: article.excerpt,
-    alternates: {
-      canonical: `/news/${article.slug}`,
-    },
+    title: seo?.seoTitle || `${article.title} | Spectrum Art Association`,
+    description: seo?.metaDescription || article.excerpt,
+    alternates: { canonical: seo?.canonicalUrl || `/news/${article.slug}` },
+    robots: seo ? { index: seo.robotsIndex, follow: seo.robotsFollow } : undefined,
     openGraph: {
-      title: article.title,
-      description: article.excerpt,
+      title: seo?.ogTitle || article.title,
+      description: seo?.ogDescription || article.excerpt,
       type: "article",
       publishedTime: article.date,
       authors: [article.author],
-      images: [{ url: article.featuredImage }],
+      images: [{ url: seo?.ogImage || article.featuredImage }],
     },
   };
 }
 
 export default async function NewsArticlePage({ params }: NewsPageProps) {
   const { slug } = await params;
-  const article = getNewsBySlug(slug);
+  const [article, siteConfig] = await Promise.all([
+    getPublicArticleBySlug(slug),
+    getPublicSiteConfig(),
+  ]);
 
   if (!article) {
     notFound();
   }
+
+  const safeRichHtml = article.contentHtml ? sanitizeHtml(article.contentHtml) : "";
 
   return (
     <article className="bg-white min-h-screen">
       <ArticleJsonLd
         title={article.title}
         description={article.excerpt}
-        url={`${siteMetadata.siteUrl}/news/${article.slug}`}
+        url={`${siteConfig.siteUrl}/news/${article.slug}`}
         image={article.featuredImage}
         datePublished={article.date}
         authorName={article.author}
       />
 
-      {/* Header Banner */}
       <section className="bg-secondary/60 border-b border-charcoal-border/20 py-8 lg:py-12">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <Breadcrumbs
@@ -111,10 +115,8 @@ export default async function NewsArticlePage({ params }: NewsPageProps) {
         </div>
       </section>
 
-      {/* Article Content & Imagery */}
       <section className="py-12 lg:py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Main Hero Image */}
           <div className="relative aspect-[16/10] rounded-2xl overflow-hidden shadow-xl mb-12 bg-charcoal">
             <Image
               src={article.featuredImage}
@@ -125,19 +127,25 @@ export default async function NewsArticlePage({ params }: NewsPageProps) {
             />
           </div>
 
-          {/* Lead Paragraph */}
-          <p className="text-xl font-serif text-charcoal leading-relaxed border-l-4 border-primary pl-6 py-2 mb-8 bg-secondary/40 rounded-r-xl">
-            {article.excerpt}
-          </p>
+          {article.excerpt && (
+            <p className="text-xl font-serif text-charcoal leading-relaxed border-l-4 border-primary pl-6 py-2 mb-8 bg-secondary/40 rounded-r-xl">
+              {article.excerpt}
+            </p>
+          )}
 
-          {/* Body Paragraphs */}
-          <div className="space-y-6 text-base sm:text-lg text-charcoal leading-relaxed font-sans">
-            {article.content.map((paragraph, idx) => (
-              <p key={idx}>{paragraph}</p>
-            ))}
-          </div>
+          {safeRichHtml ? (
+            <div
+              className="prose prose-stone max-w-none prose-headings:font-heading prose-a:text-primary prose-img:rounded-xl text-base sm:text-lg text-charcoal leading-relaxed"
+              dangerouslySetInnerHTML={{ __html: safeRichHtml }}
+            />
+          ) : (
+            <div className="space-y-6 text-base sm:text-lg text-charcoal leading-relaxed font-sans">
+              {article.content.map((paragraph, idx) => (
+                <p key={idx}>{paragraph}</p>
+              ))}
+            </div>
+          )}
 
-          {/* Tags */}
           <div className="mt-12 pt-8 border-t border-charcoal-border/30 flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center flex-wrap gap-2">
               <Tag className="w-4 h-4 text-primary shrink-0" />

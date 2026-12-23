@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { DM_Sans, Inter } from "next/font/google";
 import "./globals.css";
-import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
+import { PublicChrome } from "@/components/layout/PublicChrome";
 import { OrganizationJsonLd, WebSiteJsonLd } from "@/components/seo/JsonLd";
 import { siteMetadata } from "@/data/siteMetadata";
+import { getPublicNavItems, getPublicSiteConfig } from "@/lib/cms-data";
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
@@ -81,11 +81,18 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export const dynamic = "force-dynamic";
+
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const [siteConfig, navItems] = await Promise.all([
+    getPublicSiteConfig(),
+    getPublicNavItems(),
+  ]);
+
   return (
     <html
       lang="en"
@@ -98,9 +105,9 @@ export default function RootLayout({
       >
         <OrganizationJsonLd />
         <WebSiteJsonLd />
-        <Navbar />
-        <main className="flex-1">{children}</main>
-        <Footer />
+        <PublicChrome navItems={navItems} siteConfig={siteConfig}>
+          {children}
+        </PublicChrome>
       </body>
     </html>
   );

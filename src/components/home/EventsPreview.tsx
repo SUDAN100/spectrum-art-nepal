@@ -4,9 +4,10 @@ import { ArrowRight } from "lucide-react";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { EventCard } from "@/components/cards/EventCard";
 import { activitiesData } from "@/data/activities";
+import type { Activity } from "@/types";
 
-export function EventsPreview() {
-  const featuredEvents = activitiesData.slice(0, 3);
+export function EventsPreview({ events }: { events?: Activity[] }) {
+  const featuredEvents = (events && events.length > 0 ? events : activitiesData).slice(0, 3);
 
   return (
     <section className="py-16 sm:py-20 lg:py-24 bg-secondary border-t border-accent">
