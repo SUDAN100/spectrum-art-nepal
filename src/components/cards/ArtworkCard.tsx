@@ -30,22 +30,19 @@ export function ArtworkCard({
         type="button"
         onClick={onSelect}
         aria-label={`View artwork ${artwork.title}`}
-        className="relative aspect-[4/3] w-full bg-secondary overflow-hidden p-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
+        className="relative block aspect-[4/3] w-full bg-secondary overflow-hidden text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
       >
         {validImage && !imgError ? (
-          <div className="relative w-full h-full">
-            <Image
-              src={validImage}
-              alt={altText}
-              fill
-              loading="lazy"
-              onError={() => setImgError(true)}
-              className="object-contain drop-shadow-sm transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
-            />
-          </div>
+          <Image
+            src={validImage}
+            alt={altText}
+            fill
+            onError={() => setImgError(true)}
+            className="object-contain p-3 drop-shadow-sm transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
+          />
         ) : (
-          <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-secondary text-charcoal-muted">
+          <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-secondary text-charcoal-muted">
             <ImageOff className="w-8 h-8 mb-2 text-primary/40" />
             <span className="font-heading text-sm font-medium text-charcoal">
               {artwork.title}

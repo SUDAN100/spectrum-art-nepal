@@ -5,7 +5,7 @@ export const siteMetadata = {
   titleTemplate: "%s | Spectrum Art Association",
   description:
     "Official website of Spectrum Art Association (Estd. 2060 B.S., Kathmandu, Nepal). Promoting Nepali art, supporting artists, hosting art exhibitions, workshops, and celebrating creative cultural expression.",
-  siteUrl: "https://spectrumartnepal.org",
+  siteUrl: "https://www.barnapatspectrum.org.np",
   keywords: [
     // Primary Keywords
     "Spectrum Art Association",
