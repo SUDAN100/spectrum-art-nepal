@@ -3,7 +3,6 @@ import type { DecodedIdToken } from 'firebase-admin/auth';
 import { NextResponse } from 'next/server';
 import { db } from '../db/index.ts';
 import { activityLogs, profiles } from '../db/schema.ts';
-import { adminAuth } from './firebase-admin.ts';
 import { verifyCmsSessionToken } from './password-auth.ts';
 
 export type CmsRole = 'super_admin' | 'editor' | 'author';
@@ -32,7 +31,8 @@ export async function verifyBearerRequest(req: Request): Promise<DecodedIdToken 
   const token = authHeader.slice('Bearer '.length).trim();
   if (!token) return null;
   try {
-    return await adminAuth.verifyIdToken(token);
+    const { getAdminAuth } = await import('./firebase-admin.ts');
+    return await getAdminAuth().verifyIdToken(token);
   } catch (error) {
     console.error('Error verifying Firebase ID token:', error);
     return null;

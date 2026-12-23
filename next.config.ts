@@ -5,6 +5,7 @@ export default function nextConfig(phase: string): NextConfig {
   return {
     distDir: phase === PHASE_DEVELOPMENT_SERVER ? ".next-dev" : ".next",
     output: "standalone",
+    serverExternalPackages: ["firebase-admin", "pg"],
     reactStrictMode: true,
     poweredByHeader: false,
     images: {

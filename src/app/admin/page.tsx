@@ -89,6 +89,7 @@ export default function AdminDashboardPage() {
   const [accountOpen, setAccountOpen] = useState(false);
   const [displayNameDraft, setDisplayNameDraft] = useState('');
   const [needsSetup, setNeedsSetup] = useState(false);
+  const [envConfigured, setEnvConfigured] = useState(false);
   const [emailInput, setEmailInput] = useState('');
   const [passwordInput, setPasswordInput] = useState('');
   const [confirmPasswordInput, setConfirmPasswordInput] = useState('');
@@ -112,18 +113,30 @@ export default function AdminDashboardPage() {
   const checkSetupStatus = useCallback(async () => {
     try {
       const res = await fetch('/api/auth/setup');
-      if (res.ok) {
+      const contentType = res.headers.get('content-type') || '';
+      if (res.ok && contentType.includes('application/json')) {
         const data = await res.json();
         setNeedsSetup(Boolean(data.needsSetup));
+        setEnvConfigured(Boolean(data.envConfigured));
+      } else {
+        setNeedsSetup(false);
+        setEnvConfigured(false);
       }
     } catch {
       setNeedsSetup(false);
+      setEnvConfigured(false);
     }
   }, []);
 
   const syncProfile = useCallback(async () => {
     try {
       const res = await authFetch('/api/auth/me');
+      const contentType = res.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        setAuthError(`Authentication endpoint returned HTTP ${res.status}. Please check server deployment and database settings.`);
+        setProfile(null);
+        return;
+      }
       const data = await res.json();
       if (!res.ok) {
         setAuthError(data.error || 'Could not verify your account.');
@@ -183,6 +196,13 @@ export default function AdminDashboardPage() {
           password: passwordInput,
         }),
       });
+      const contentType = res.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        setAuthError(
+          `Authentication service error (HTTP ${res.status}). Make sure the latest changes are deployed and database environment variables (SQL_HOST, SQL_USER, SQL_PASSWORD, SQL_DB_NAME) are configured.`
+        );
+        return;
+      }
       const data = await res.json();
       if (!res.ok) {
         setAuthError(data.error || 'Authentication failed.');
@@ -196,8 +216,12 @@ export default function AdminDashboardPage() {
       setNeedsSetup(false);
       toast.success(needsSetup ? 'Admin account created and signed in.' : 'Signed in successfully.');
       await loadUnreadCount();
-    } catch {
-      setAuthError('Unable to reach the authentication server. Please try again.');
+    } catch (err) {
+      setAuthError(
+        err instanceof Error
+          ? `Unable to reach the authentication server: ${err.message}`
+          : 'Unable to reach the authentication server. Please try again.'
+      );
     } finally {
       setSubmittingCreds(false);
     }
@@ -322,6 +346,12 @@ export default function AdminDashboardPage() {
           {needsSetup && (
             <div className="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-lg p-3">
               No admin password has been set yet. Create your Super Admin email and password below to lock and access the dashboard.
+            </div>
+          )}
+
+          {!needsSetup && envConfigured && (
+            <div className="text-xs text-stone-700 bg-stone-50 border border-stone-200 rounded-lg p-3 text-left">
+              Sign in with the <strong>ADMIN_EMAIL</strong> and <strong>ADMIN_PASSWORD</strong> configured in your server environment variables.
             </div>
           )}
 

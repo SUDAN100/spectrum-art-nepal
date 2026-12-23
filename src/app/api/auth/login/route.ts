@@ -1,7 +1,7 @@
 import { eq } from 'drizzle-orm';
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
-import { db } from '../../../../db/index.ts';
+import { db, isDatabaseConfigured } from '../../../../db/index.ts';
 import { pages, profiles } from '../../../../db/schema.ts';
 import { seedCmsDatabase } from '../../../../db/seed.ts';
 import { logCmsActivity } from '../../../../lib/auth-server.ts';
@@ -11,6 +11,8 @@ import {
   timingSafeEqualString,
   verifyPassword,
 } from '../../../../lib/password-auth.ts';
+
+export const runtime = 'nodejs';
 
 const loginSchema = z.object({
   email: z.string().trim().email('Please enter a valid email address.').max(200),
@@ -35,6 +37,13 @@ export async function POST(req: Request) {
 
   const email = parsed.data.email.toLowerCase();
   const password = parsed.data.password;
+
+  if (!isDatabaseConfigured()) {
+    return NextResponse.json(
+      { error: 'Database is not configured on this server. Add SQL_HOST, SQL_USER, SQL_PASSWORD, and SQL_DB_NAME in environment variables.' },
+      { status: 503 }
+    );
+  }
 
   try {
     let userRow: typeof profiles.$inferSelect | null = null;
