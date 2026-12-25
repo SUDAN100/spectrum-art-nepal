@@ -184,6 +184,17 @@ export const artistsData: Artist[] = [
       facebook: "https://facebook.com",
     },
   },
+  {
+    id: "artist-14",
+    slug: "kundra-shing-magar",
+    name: "Kundra Shing Magar",
+    discipline: "Visual Artists",
+    location: "Nepal",
+    bio: "Visual artist and member of Spectrum Art Association.",
+    image: "/assets/aistudio/Kundra_Shing_Magar_ac0aee34.jpeg",
+    featured: true,
+    selectedArtworks: [],
+  },
 ];
 
 export const getFeaturedArtists = () => artistsData.filter((a) => a.featured);
